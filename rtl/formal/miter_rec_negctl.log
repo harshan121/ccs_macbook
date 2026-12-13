@@ -1,0 +1,232 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv miter_rec_negctl.v; prep -top miter_rec_negctl; flatten; sat -prove ok 1 -show-inputs' --
+
+1. Executing Verilog-2005 frontend: miter_rec_negctl.v
+Parsing SystemVerilog input from `miter_rec_negctl.v' to AST representation.
+Generating RTLIL representation for module `\miter_rec_negctl'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \miter_rec_negctl
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \miter_rec_negctl
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 20 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\miter_rec_negctl.$miter_rec_negctl.v:11$proc$60'.
+Creating decoders for process `\miter_rec_negctl.$miter_rec_negctl.v:11$proc$50'.
+Creating decoders for process `\miter_rec_negctl.$miter_rec_negctl.v:9$proc$36'.
+Creating decoders for process `\miter_rec_negctl.$miter_rec_negctl.v:9$proc$17'.
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\miter_rec_negctl.\clamp9$func$miter_rec_negctl.v:11$4.$result' from process `\miter_rec_negctl.$miter_rec_negctl.v:11$proc$60'.
+No latch inferred for signal `\miter_rec_negctl.\sat16$func$miter_rec_negctl.v:11$3.$result' from process `\miter_rec_negctl.$miter_rec_negctl.v:11$proc$50'.
+No latch inferred for signal `\miter_rec_negctl.\rcode$func$miter_rec_negctl.v:9$2.$result' from process `\miter_rec_negctl.$miter_rec_negctl.v:9$proc$36'.
+No latch inferred for signal `\miter_rec_negctl.\rnd_sat$func$miter_rec_negctl.v:9$1.$result' from process `\miter_rec_negctl.$miter_rec_negctl.v:9$proc$17'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `miter_rec_negctl.$miter_rec_negctl.v:11$proc$60'.
+Removing empty process `miter_rec_negctl.$miter_rec_negctl.v:11$proc$50'.
+Removing empty process `miter_rec_negctl.$miter_rec_negctl.v:9$proc$36'.
+Removing empty process `miter_rec_negctl.$miter_rec_negctl.v:9$proc$17'.
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_rec_negctl.
+<suppressed ~6 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_rec_negctl.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module miter_rec_negctl...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_rec_negctl..
+Removed 0 unused cells and 38 unused wires.
+<suppressed ~1 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_rec_negctl.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_rec_negctl'.
+Computing hashes of 31 cells of `\miter_rec_negctl'.
+Finding duplicate cells in `\miter_rec_negctl'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter_rec_negctl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $miter_rec_negctl.v:5$ternary$27: \T -> { 1'0 \T [38:0] }
+      Replacing known input bits on port A of cell $miter_rec_negctl.v:10$ternary$11: \T -> { 1'0 \T [38:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter_rec_negctl.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_rec_negctl'.
+Computing hashes of 31 cells of `\miter_rec_negctl'.
+Finding duplicate cells in `\miter_rec_negctl'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_rec_negctl..
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_rec_negctl.
+
+2.7.8. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 26 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:10$add$12 ($add).
+Removed top 25 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:5$add$28 ($add).
+Removed top 14 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:5$neg$30 ($neg).
+Converting cell miter_rec_negctl.$miter_rec_negctl.v:5$neg$30 ($neg) from signed to unsigned.
+Removed top 1 bits (of 26) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:5$neg$30 ($neg).
+Removed top 24 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:3$gt$32 ($gt).
+Removed top 24 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:3$lt$33 ($lt).
+Removed top 9 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:7$sub$44 ($sub).
+Removed top 7 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:7$gt$46 ($gt).
+Removed top 31 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:7$gt$46 ($gt).
+Removed top 7 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:7$lt$47 ($lt).
+Removed top 32 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:7$lt$47 ($lt).
+Removed top 14 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:11$neg$54 ($neg).
+Converting cell miter_rec_negctl.$miter_rec_negctl.v:11$neg$54 ($neg) from signed to unsigned.
+Removed top 1 bits (of 26) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:11$neg$54 ($neg).
+Removed top 24 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:3$gt$56 ($gt).
+Removed top 24 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:3$lt$57 ($lt).
+Removed top 9 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:11$sub$65 ($sub).
+Removed top 7 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:8$gt$67 ($gt).
+Removed top 31 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:8$gt$67 ($gt).
+Removed top 7 bits (of 40) from port A of cell miter_rec_negctl.$miter_rec_negctl.v:8$lt$68 ($lt).
+Removed top 32 bits (of 40) from port B of cell miter_rec_negctl.$miter_rec_negctl.v:8$lt$68 ($lt).
+Removed top 15 bits (of 40) from wire miter_rec_negctl.$0\rnd_sat$func$miter_rec_negctl.v:9$5.r[39:0]$22.
+Removed top 15 bits (of 40) from wire miter_rec_negctl.rp5.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_rec_negctl..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_rec_negctl.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter_rec_negctl'.
+Computing hashes of 31 cells of `\miter_rec_negctl'.
+Finding duplicate cells in `\miter_rec_negctl'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter_rec_negctl..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== miter_rec_negctl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       48 wires
+     1178 wire bits
+       20 public wires
+      573 public wire bits
+        2 ports
+       41 port bits
+       31 cells
+        2   $add
+        2   $eq
+        4   $gt
+        1   $logic_and
+        4   $lt
+       12   $mux
+        4   $neg
+        2   $sub
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module miter_rec_negctl...
+Found and reported 0 problems.
+
+3. Executing FLATTEN pass (flatten design).
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 31 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: \T
+
+Solving problem with 5905 variables and 16432 clauses..
+SAT proof finished - model found: FAIL!
+
+   ______                   ___       ___       _ _            _ _ 
+  (_____ \                 / __)     / __)     (_) |          | | |
+   _____) )___ ___   ___ _| |__    _| |__ _____ _| | _____  __| | |
+  |  ____/ ___) _ \ / _ (_   __)  (_   __|____ | | || ___ |/ _  |_|
+  | |   | |  | |_| | |_| || |       | |  / ___ | | || ____( (_| |_ 
+  |_|   |_|   \___/ \___/ |_|       |_|  \_____|_|\_)_____)\____|_|
+
+
+  Signal Name             Dec       Hex                                         Bin
+  --------------- ----------- --------- -------------------------------------------
+  \T                       --        --    1111111111111111111111111100000000000000
+
+End of script. Logfile hash: a41ab02a67, time: 0.04s, user: 0.04s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 57% 1x sat (0 sec), 10% 2x check (0 sec), ...

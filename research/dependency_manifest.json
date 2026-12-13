@@ -1,0 +1,72 @@
+{
+ "created": "2026-12-12",
+ "tools": {
+  "python": "Python 3.14.4",
+  "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+  "yosys": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "riscv_gcc": "riscv32-xilinx-elf-gcc.real (GCC) 13.4.0",
+  "torch": "2.15.0+cpu 2.5.5 1.18.1",
+  "riscv_gcc_note": "binary named riscv64-unknown-elf-gcc reports riscv32-xilinx-elf-gcc 13.4.0; used with -march=rv64im_zicsr -mabi=lp64"
+ },
+ "inputs": {
+  "r21_sedge_int": {
+   "path": "~/research/r21_representation_strengthening/models/sedge_int.py",
+   "sha256": "5444124d8eca6c2b53e83a8a46d496824a602152f0d68a5452a11104a58f21b3"
+  },
+  "sc_test_kw": {
+   "path": "~/research/r20_w3_broad_numerical_workloads/downloads/sc_test_kw.npz",
+   "sha256": "d83860aa9c5396b41d5b430263e2ef7a7243e8c250e315bc8fe4874a46da40b9"
+  },
+  "sram_macros": {
+   "path": "~/research/r17_ccs_prototype/results/e4_shared_architecture/sg13g2_sram_macros.csv",
+   "sha256": "cb2e6191a143b4ac9b8b021cef55f01c163ca3f93af533a0a3c5c5bbc3af0cd1"
+  },
+  "macro_timing": {
+   "path": "~/research/r17_1_audit_recovery/results/sram_organization/macro_timing.csv",
+   "sha256": "846f7f43c266a34368beb051b2f4af3942a07bd00af9b2e9a31b6daf6ed91be4"
+  },
+  "vsim_r24": {
+   "path": "~/research/r24_dense_computational_representations/rocket/obj/VSimR24",
+   "sha256": "ff2b6beaa6ffa1b248d9d1d5589aa23c155db14bca5a092b431aac76c8a359ac"
+  },
+  "r24_simaximem": {
+   "path": "~/research/r24_dense_computational_representations/rocket/gen/SimAXIMem.sv",
+   "sha256": "75aa9ba9e8fb1c01d9cf6baa8d790f0ebd670beba489e97635226721b4560481"
+  },
+  "fmnist_train": {
+   "path": "~/hdc-r4a/data/raw/fmnist/train-images-idx3-ubyte.gz",
+   "sha256": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84"
+  },
+  "fmnist_test": {
+   "path": "~/hdc-r4a/data/raw/fmnist/t10k-images-idx3-ubyte.gz",
+   "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073"
+  },
+  "liberty_slow": {
+   "path": "~/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib",
+   "sha256": "1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3"
+  },
+  "r21_sedge_w3": {
+   "path": "~/research/r21_representation_strengthening/models/sedge_w3.py",
+   "sha256": "518e02fbc5bf1271a74b291729121bc47e2491bd0172fa2b655cc08831f7a7ba"
+  },
+  "r21_splits": {
+   "path": "~/research/r21_representation_strengthening/research/splits.json",
+   "sha256": "18dae2160cf92ff74827ffd76d93545aaec542475d4033507b6c85498158816d"
+  },
+  "r21_candidates": {
+   "path": "~/research/r21_representation_strengthening/research/candidates_frozen.json",
+   "sha256": "7cbec1c0fd6a61063ec1f54778f2b05f2863e1518a95eaa7d8cf54e6d5e863fc"
+  },
+  "r21_calib": {
+   "path": "~/research/r21_representation_strengthening/results/b_calib_stats.npy",
+   "sha256": "186f54c9d22ed66b1a6a9b0430fcd34f4d8371b2a051c1572264f4db71a47c6f"
+  }
+ },
+ "archives_verified_in_P0": [
+  "R20-W4",
+  "R21",
+  "R23",
+  "R24"
+ ],
+ "ssm_ref_R21_definition": "f'{H}/research/r21_representation_strengthening'"
+}

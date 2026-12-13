@@ -1,0 +1,101 @@
+LANE MODE 0 WB 8 checked 1154784 mismatches 744899
+SYN 0 {"top": "dot16", "params": "-set MODE 0", "area_um2": 65489.33, "cells": 4715, "flops": 290, "crit_ns_slow": 14.029, "crit_ns_typ": 9.871, "fmax_slow_MHz": 71.3, "fmax_typ_MHz": 101.3, "endpoint": "reg", "unresolved": 0}
+LANE MODE 1 WB 4 checked 156384 mismatches 0
+SYN 1 {"top": "dot16", "params": "-set MODE 1", "area_um2": 52244.59, "cells": 3945, "flops": 226, "crit_ns_slow": 13.67, "crit_ns_typ": 9.607, "fmax_slow_MHz": 73.2, "fmax_typ_MHz": 104.1, "endpoint": "reg", "unresolved": 0}
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:38: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                      ^
+                   ... For warning description see https://verilator.org/warn/SELRANGE?v=5.032
+                   ... Use "/* verilator lint_off SELRANGE */" and lint_on around source to disable this message.
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:77: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                                                             ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:53: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                     ^
+LANE MODE 2 WB 2 checked 106464 mismatches 0
+SYN 2 {"top": "dot16", "params": "-set MODE 2", "area_um2": 29407.04, "cells": 2057, "flops": 194, "crit_ns_slow": 13.659, "crit_ns_typ": 9.615, "fmax_slow_MHz": 73.2, "fmax_typ_MHz": 104.0, "endpoint": "reg", "unresolved": 0}
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:38: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                      ^
+                   ... For warning description see https://verilator.org/warn/SELRANGE?v=5.032
+                   ... Use "/* verilator lint_off SELRANGE */" and lint_on around source to disable this message.
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:77: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                                                             ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:53: Selection index out of range: 2:2 outside 1:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                     ^
+LANE MODE 3 WB 2 checked 106464 mismatches 0
+SYN 3 {"top": "dot16", "params": "-set MODE 3", "area_um2": 23662.61, "cells": 1597, "flops": 194, "crit_ns_slow": 11.691, "crit_ns_typ": 8.222, "fmax_slow_MHz": 85.5, "fmax_typ_MHz": 121.6, "endpoint": "reg", "unresolved": 0}
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:17:26: Selection index out of range: 1:1 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   17 |       3: prod = c[0] ? (c[1] ? -xs : xs) : 12'sd0;
+      |                          ^
+                   ... For warning description see https://verilator.org/warn/SELRANGE?v=5.032
+                   ... Use "/* verilator lint_off SELRANGE */" and lint_on around source to disable this message.
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:19: Extracting 2 bits from only 1 bit number
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                   ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:19: Selection index out of range: 1:0 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                   ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:38: Selection index out of range: 2:2 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                      ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:58: Extracting 2 bits from only 1 bit number
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                                          ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:58: Selection index out of range: 1:0 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                                          ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:19:77: Selection index out of range: 2:2 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   19 |       5: prod = (c[1:0] == 2'd1) ? (c[2] ? -xs : xs) : (c[1:0] == 2'd2) ? (c[2] ? -(xs <<< 1) : (xs <<< 1)) : 12'sd0;
+      |                                                                             ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:25: Extracting 2 bits from only 1 bit number
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                         ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:25: Selection index out of range: 1:0 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                         ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:53: Selection index out of range: 2:2 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                     ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:70: Extracting 2 bits from only 1 bit number
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                                      ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:70: Selection index out of range: 1:0 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                                      ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:94: Extracting 2 bits from only 1 bit number
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                                                              ^
+%Warning-SELRANGE: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/lanes/dot16.v:20:94: Selection index out of range: 1:0 outside 0:0
+                                                                                                             : ... note: In instance 'tb_dot16.dut'
+   20 |       default: prod = (c[1:0] == 2'd0) ? 12'sd0 : (c[2] ? -(xs <<< (c[1:0] - 1)) : (xs <<< (c[1:0] - 1)));
+      |                                                                                              ^
+LANE MODE 4 WB 1 checked 98144 mismatches 0
+SYN 4 {"top": "dot16", "params": "-set MODE 4", "area_um2": 22448.29, "cells": 1479, "flops": 178, "crit_ns_slow": 11.563, "crit_ns_typ": 8.113, "fmax_slow_MHz": 86.5, "fmax_typ_MHz": 123.3, "endpoint": "reg", "unresolved": 0}
+LANE MODE 5 WB 3 checked 123104 mismatches 0
+SYN 5 {"top": "dot16", "params": "-set MODE 5", "area_um2": 27251.15, "cells": 1830, "flops": 210, "crit_ns_slow": 11.959, "crit_ns_typ": 8.438, "fmax_slow_MHz": 83.6, "fmax_typ_MHz": 118.5, "endpoint": "reg", "unresolved": 0}
+LANE MODE 6 WB 3 checked 123104 mismatches 0
+SYN 6 {"top": "dot16", "params": "-set MODE 6", "area_um2": 30916.43, "cells": 2070, "flops": 210, "crit_ns_slow": 13.247, "crit_ns_typ": 9.283, "fmax_slow_MHz": 75.5, "fmax_typ_MHz": 107.7, "endpoint": "reg", "unresolved": 0}
+GUARD B1_lanes: cpu 83.07s wall 83.30s rc 0 ok cumulative 2313.70s (limit 400)

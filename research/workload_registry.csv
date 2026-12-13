@@ -1,0 +1,6 @@
+id,workload,source,data_provenance,size,used_in,notes
+W1,S-Edge streaming SSM keyword spotting (35 classes),R21 models/sedge_int.py (read-only) + R20-W3 sc_test_kw.npz,R20-W3 download (Speech Commands subset); R21 splits.json final split 573 clips,16 kHz int16 1-s clips; 3 layers (n 32/16/8; o 8/32/64),A1 A2 A3 A4 A5,frozen integer IM rebuilt by unmodified R21 code; accuracy cited from R20-W4/R21 not recomputed
+W2,Fashion-MNIST MLP 784-256-256-10 classification,local ~/hdc-r4a/data/raw/fmnist (idx gz),Zalando Fashion-MNIST local copy (no download in R25),55k train subset (seeded) / 10k test,B7 (QAT) B5 (engine capacity) C4,3-epoch bounded training; 2 seeds
+W3,Fashion-MNIST small learned iterative (DEQ-style) model,trained in R25 (c_research.py deq),as W2,128 states 24 iterations,C2,not an EBM/EBT; not fully converged at 24 iterations
+W4,Synthetic lane stimuli (exhaustive codes x int8 incl. -128; random vectors),rtl/lanes/tb_dot16.v,generated,1e5-1.2e6 checks per lane,B1,exactness only
+W5,Descriptor sequence (22 cases) on a persistent state,experiments/a4_cmd_check.py,W1 clip samples,465 samples x 2 backpressure modes,A4,window 40 samples

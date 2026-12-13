@@ -1,0 +1,26 @@
+{
+ "doc": "R25 HM4 (v2 core): analytic busy-cycle model of ssm_core2 (derived from its FSM, not fitted) vs measured busy cycles/sample (rtl_check pilot\nruns, 600-sample real clip, 1 window). Per layer: B phase (2n rows, len i), recurrence (2 cycles/state + 8 drain), C phase (o rows, len 2n),\nS phase (o rows, len i); a group costs GRP + len DOT + DRAIN + SNAP (+ stall while the post engine is still issuing: max(0, rows_prev - (len+2)));\nphase end waits issue + 6-stage post pipeline; layer 2 every 5th sample; LSTART per layer + SEND per sample; head (P + H) once per window.",
+ "rows": [
+  {
+   "L": 4,
+   "measured": 641715,
+   "predicted": 641475,
+   "err": -0.00037399780276290876
+  },
+  {
+   "L": 8,
+   "measured": 409835,
+   "predicted": 409599,
+   "err": -0.0005758414971878926
+  },
+  {
+   "L": 16,
+   "measured": 333255,
+   "predicted": 333021,
+   "err": -0.0007021650087770626
+  }
+ ],
+ "max_abs_err": 0.0007021650087770626,
+ "HM4_v2": "PASS",
+ "valid": true
+}

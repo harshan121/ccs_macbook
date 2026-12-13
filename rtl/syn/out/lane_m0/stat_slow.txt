@@ -1,0 +1,32 @@
+11. Printing statistics.
+
+=== dot16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5486        - wires
+     6520        - wire bits
+       59        - public wires
+     1093        - public wire bits
+        6        - ports
+      291        - port bits
+     5717  7.6E+04 cells
+      242  2.2E+03   sg13g2_a21oi_1
+      370 4.01E+03   sg13g2_a22oi_1
+      560  5080.32   sg13g2_and2_1
+      290 1.42E+04   sg13g2_dfrbpq_1
+       66  359.251   sg13g2_inv_1
+      320  5806.08   sg13g2_mux2_1
+      720 5.23E+03   sg13g2_nand2_1
+      305  2766.96   sg13g2_nand2b_1
+      173 1.26E+03   sg13g2_nor2_1
+      317 2.88E+03   sg13g2_nor2b_1
+      145  1315.44   sg13g2_o21ai_1
+      219 1.99E+03   sg13g2_or2_1
+     1001 1.45E+04   sg13g2_xnor2_1
+      989 1.44E+04   sg13g2_xor2_1
+
+   Chip area for module '\dot16': 75973.086000
+     of which used for sequential elements: 14206.752000 (18.70%)
+

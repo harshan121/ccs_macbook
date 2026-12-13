@@ -1,0 +1,6 @@
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+{"top": "ssm_core2", "params": "", "area_um2": 461774.1, "cells": 27819, "flops": 4216, "crit_ns_slow": 19.595, "crit_ns_typ": 15.013, "fmax_slow_MHz": 51.0, "fmax_typ_MHz": 66.6, "endpoint": "reg", "unresolved": 0}
+GUARD A3v2_synth_core2_L4: cpu 36.10s wall 36.39s rc 0 ok cumulative 1845.60s (limit 900)

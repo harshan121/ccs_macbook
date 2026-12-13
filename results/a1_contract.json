@@ -1,0 +1,1924 @@
+{
+ "pilot": false,
+ "configs": {
+  "S0": {
+   "cfg": "int_conservative",
+   "real": [
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 16
+    },
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 23
+    }
+   ],
+   "extremes": {
+    "sq_fullscale": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 47,
+      "y2": 16,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_min": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 36,
+      "y2": 49,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_max": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "noise_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 20,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "impulse": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "chirp_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 1,
+      "y0": 0,
+      "o0": 0,
+      "state1": 3,
+      "y1": 787,
+      "o1": 0,
+      "state2": 0,
+      "y2": 394,
+      "o2": 0,
+      "P16": 3
+     }
+    }
+   },
+   "bounds": {
+    "P": {
+     "observed": 820698,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 21,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "PM": {
+     "observed": 35221896066,
+     "guaranteed": 4500173619200,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 44,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "P_per_1s_window": {
+     "observed": null,
+     "guaranteed": 104857600,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 28,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "T0": {
+     "observed": 124998151174,
+     "guaranteed": 390359041382,
+     "conservative": 70918499991552,
+     "obs_bits": 38,
+     "guar_bits": 40,
+     "cons_bits": 48,
+     "obs_le_guar": true
+    },
+    "T1": {
+     "observed": 84864553239,
+     "guaranteed": 733742755857,
+     "conservative": 563499709235200,
+     "obs_bits": 38,
+     "guar_bits": 41,
+     "cons_bits": 51,
+     "obs_le_guar": true
+    },
+    "T2": {
+     "observed": 99345956193,
+     "guaranteed": 2557144127685,
+     "conservative": 2252349569499136,
+     "obs_bits": 38,
+     "guar_bits": 43,
+     "cons_bits": 53,
+     "obs_le_guar": true
+    },
+    "Tpre0": {
+     "observed": 124998151174,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre1": {
+     "observed": 84864553239,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre2": {
+     "observed": 99345956193,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "U0": {
+     "observed": 115151102080,
+     "guaranteed": 115151102080,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": 38,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U1": {
+     "observed": 50438512632,
+     "guaranteed": 440813363200,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 40,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U2": {
+     "observed": 14904914001,
+     "guaranteed": 2273069549056,
+     "conservative": null,
+     "obs_bits": 35,
+     "guar_bits": 43,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accB0": {
+     "observed": 1073709056,
+     "guaranteed": 1073709056,
+     "conservative": 1073741824,
+     "obs_bits": 31,
+     "guar_bits": 31,
+     "cons_bits": 32,
+     "obs_le_guar": true
+    },
+    "accB1": {
+     "observed": 345691241,
+     "guaranteed": 3021209600,
+     "conservative": 8589934592,
+     "obs_bits": 30,
+     "guar_bits": 33,
+     "cons_bits": 35,
+     "obs_le_guar": true
+    },
+    "accB2": {
+     "observed": 60616995,
+     "guaranteed": 9244377088,
+     "conservative": 34359738368,
+     "obs_bits": 27,
+     "guar_bits": 35,
+     "cons_bits": 37,
+     "obs_le_guar": true
+    },
+    "accBM0": {
+     "observed": 58957364264960,
+     "guaranteed": 58957364264960,
+     "conservative": null,
+     "obs_bits": 47,
+     "guar_bits": 47,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM1": {
+     "observed": 12912259233832,
+     "guaranteed": 112848220979200,
+     "conservative": null,
+     "obs_bits": 45,
+     "guar_bits": 48,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM2": {
+     "observed": 3815657984265,
+     "guaranteed": 581905804558336,
+     "conservative": null,
+     "obs_bits": 43,
+     "guar_bits": 51,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accC0": {
+     "observed": 315555357,
+     "guaranteed": 5673725654,
+     "conservative": 68719476736,
+     "obs_bits": 30,
+     "guar_bits": 34,
+     "cons_bits": 38,
+     "obs_le_guar": true
+    },
+    "accC1": {
+     "observed": 662486596,
+     "guaranteed": 5295158236,
+     "conservative": 34359738368,
+     "obs_bits": 31,
+     "guar_bits": 34,
+     "cons_bits": 37,
+     "obs_le_guar": true
+    },
+    "accC2": {
+     "observed": 696809902,
+     "guaranteed": 6384100296,
+     "conservative": 17179869184,
+     "obs_bits": 31,
+     "guar_bits": 34,
+     "cons_bits": 36,
+     "obs_le_guar": true
+    },
+    "accCM0": {
+     "observed": 13025494026246,
+     "guaranteed": 234200047545812,
+     "conservative": null,
+     "obs_bits": 45,
+     "guar_bits": 49,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM1": {
+     "observed": 31705283511368,
+     "guaranteed": 253415682858488,
+     "conservative": null,
+     "obs_bits": 46,
+     "guar_bits": 49,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM2": {
+     "observed": 26200749125102,
+     "guaranteed": 240048555229896,
+     "conservative": null,
+     "obs_bits": 46,
+     "guar_bits": 49,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accS0": {
+     "observed": 4162636,
+     "guaranteed": 4162636,
+     "conservative": 4194304,
+     "obs_bits": 23,
+     "guar_bits": 23,
+     "cons_bits": 24,
+     "obs_le_guar": true
+    },
+    "accS1": {
+     "observed": 1312308,
+     "guaranteed": 8978432,
+     "conservative": 33554432,
+     "obs_bits": 22,
+     "guar_bits": 25,
+     "cons_bits": 27,
+     "obs_le_guar": true
+    },
+    "accS2": {
+     "observed": 420393,
+     "guaranteed": 30703616,
+     "conservative": 134217728,
+     "obs_bits": 20,
+     "guar_bits": 26,
+     "cons_bits": 29,
+     "obs_le_guar": true
+    },
+    "accSM0": {
+     "observed": 183959372748,
+     "guaranteed": 183959372748,
+     "conservative": null,
+     "obs_bits": 39,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM1": {
+     "observed": 48340177488,
+     "guaranteed": 330729521152,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 40,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM2": {
+     "observed": 15145078218,
+     "guaranteed": 1106128470016,
+     "conservative": null,
+     "obs_bits": 35,
+     "guar_bits": 42,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod0": {
+     "observed": null,
+     "guaranteed": 274752077824,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod1": {
+     "observed": null,
+     "guaranteed": 274760466432,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod2": {
+     "observed": null,
+     "guaranteed": 274408144896,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e0": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e1": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e2": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "logits": {
+     "observed": 3991900,
+     "guaranteed": 70240037,
+     "conservative": 536870912,
+     "obs_bits": 23,
+     "guar_bits": 28,
+     "cons_bits": 31,
+     "obs_le_guar": true
+    },
+    "lrz0": {
+     "observed": 10260,
+     "guaranteed": 33111,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz1": {
+     "observed": 3498,
+     "guaranteed": 42625,
+     "conservative": null,
+     "obs_bits": 13,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz2": {
+     "observed": 8371,
+     "guaranteed": 49251,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw0": {
+     "observed": 12131,
+     "guaranteed": 218116,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw1": {
+     "observed": 29528,
+     "guaranteed": 236012,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw2": {
+     "observed": 24401,
+     "guaranteed": 223563,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z0": {
+     "observed": 343,
+     "guaranteed": 343,
+     "conservative": null,
+     "obs_bits": 10,
+     "guar_bits": 10,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z1": {
+     "observed": 1441,
+     "guaranteed": 9857,
+     "conservative": null,
+     "obs_bits": 12,
+     "guar_bits": 15,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z2": {
+     "observed": 226,
+     "guaranteed": 16483,
+     "conservative": null,
+     "obs_bits": 9,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    }
+   },
+   "bounds_all_observed_within_guaranteed": true,
+   "observed_sat_state_real": [
+    0,
+    0,
+    0
+   ]
+  },
+  "S1": {
+   "cfg": "int_reduced_S20_B9row",
+   "real": [
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 16
+    },
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 23
+    }
+   ],
+   "extremes": {
+    "sq_fullscale": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 46,
+      "y2": 16,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_min": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 38,
+      "y2": 66,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_max": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "noise_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 20,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "impulse": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "chirp_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 1,
+      "y0": 0,
+      "o0": 0,
+      "state1": 3,
+      "y1": 791,
+      "o1": 0,
+      "state2": 0,
+      "y2": 392,
+      "o2": 0,
+      "P16": 3
+     }
+    }
+   },
+   "bounds": {
+    "P": {
+     "observed": 812793,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 21,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "PM": {
+     "observed": 34882637181,
+     "guaranteed": 4500173619200,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 44,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "P_per_1s_window": {
+     "observed": null,
+     "guaranteed": 104857600,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 28,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "T0": {
+     "observed": 7810656364,
+     "guaranteed": 24397350981,
+     "conservative": 584115552256,
+     "obs_bits": 34,
+     "guar_bits": 36,
+     "cons_bits": 41,
+     "obs_le_guar": true
+    },
+    "T1": {
+     "observed": 5303922192,
+     "guaranteed": 45877081132,
+     "conservative": 4432406249472,
+     "obs_bits": 34,
+     "guar_bits": 37,
+     "cons_bits": 44,
+     "obs_le_guar": true
+    },
+    "T2": {
+     "observed": 6158954649,
+     "guaranteed": 159852515497,
+     "conservative": 17626545782784,
+     "obs_bits": 34,
+     "guar_bits": 39,
+     "cons_bits": 46,
+     "obs_le_guar": true
+    },
+    "Tpre0": {
+     "observed": 7810656364,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 34,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre1": {
+     "observed": 5303922192,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 34,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre2": {
+     "observed": 6158954649,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 34,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "U0": {
+     "observed": 7196989440,
+     "guaranteed": 7196989440,
+     "conservative": null,
+     "obs_bits": 34,
+     "guar_bits": 34,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U1": {
+     "observed": 3153244595,
+     "guaranteed": 27568994304,
+     "conservative": null,
+     "obs_bits": 33,
+     "guar_bits": 36,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U2": {
+     "observed": 931530127,
+     "guaranteed": 142097854464,
+     "conservative": null,
+     "obs_bits": 31,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accB0": {
+     "observed": 8355840,
+     "guaranteed": 8355840,
+     "conservative": 8388608,
+     "obs_bits": 24,
+     "guar_bits": 24,
+     "cons_bits": 25,
+     "obs_le_guar": true
+    },
+    "accB1": {
+     "observed": 2828150,
+     "guaranteed": 35094528,
+     "conservative": 67108864,
+     "obs_bits": 23,
+     "guar_bits": 27,
+     "cons_bits": 28,
+     "obs_le_guar": true
+    },
+    "accB2": {
+     "observed": 841872,
+     "guaranteed": 110493696,
+     "conservative": 268435456,
+     "obs_bits": 21,
+     "guar_bits": 28,
+     "cons_bits": 30,
+     "obs_le_guar": true
+    },
+    "accBM0": {
+     "observed": 527813345280,
+     "guaranteed": 527813345280,
+     "conservative": null,
+     "obs_bits": 40,
+     "guar_bits": 40,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM1": {
+     "observed": 150359951721,
+     "guaranteed": 1776625385472,
+     "conservative": null,
+     "obs_bits": 39,
+     "guar_bits": 42,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM2": {
+     "observed": 37494453264,
+     "guaranteed": 4921057738752,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 44,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accC0": {
+     "observed": 19713705,
+     "guaranteed": 354607853,
+     "conservative": 4294967296,
+     "obs_bits": 26,
+     "guar_bits": 30,
+     "cons_bits": 34,
+     "obs_le_guar": true
+    },
+    "accC1": {
+     "observed": 41434849,
+     "guaranteed": 330947390,
+     "conservative": 2147483648,
+     "obs_bits": 27,
+     "guar_bits": 30,
+     "cons_bits": 33,
+     "obs_le_guar": true
+    },
+    "accC2": {
+     "observed": 43315838,
+     "guaranteed": 399006268,
+     "conservative": 1073741824,
+     "obs_bits": 27,
+     "guar_bits": 30,
+     "cons_bits": 32,
+     "obs_le_guar": true
+    },
+    "accCM0": {
+     "observed": 813742314990,
+     "guaranteed": 14637502956134,
+     "conservative": null,
+     "obs_bits": 41,
+     "guar_bits": 45,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM1": {
+     "observed": 1982989003442,
+     "guaranteed": 15838480190620,
+     "conservative": null,
+     "obs_bits": 42,
+     "guar_bits": 45,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM2": {
+     "observed": 1628718824638,
+     "guaranteed": 15003034683068,
+     "conservative": null,
+     "obs_bits": 42,
+     "guar_bits": 45,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accS0": {
+     "observed": 4162636,
+     "guaranteed": 4162636,
+     "conservative": 4194304,
+     "obs_bits": 23,
+     "guar_bits": 23,
+     "cons_bits": 24,
+     "obs_le_guar": true
+    },
+    "accS1": {
+     "observed": 1312333,
+     "guaranteed": 8978432,
+     "conservative": 33554432,
+     "obs_bits": 22,
+     "guar_bits": 25,
+     "cons_bits": 27,
+     "obs_le_guar": true
+    },
+    "accS2": {
+     "observed": 420453,
+     "guaranteed": 30703616,
+     "conservative": 134217728,
+     "obs_bits": 20,
+     "guar_bits": 26,
+     "cons_bits": 29,
+     "obs_le_guar": true
+    },
+    "accSM0": {
+     "observed": 183959372748,
+     "guaranteed": 183959372748,
+     "conservative": null,
+     "obs_bits": 39,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM1": {
+     "observed": 48341098388,
+     "guaranteed": 330729521152,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 40,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM2": {
+     "observed": 15147239778,
+     "guaranteed": 1106128470016,
+     "conservative": null,
+     "obs_bits": 35,
+     "guar_bits": 42,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod0": {
+     "observed": null,
+     "guaranteed": 17172004864,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 35,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod1": {
+     "observed": null,
+     "guaranteed": 17172529152,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 35,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod2": {
+     "observed": null,
+     "guaranteed": 17150509056,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 35,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e0": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e1": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e2": {
+     "observed": 0,
+     "guaranteed": 0,
+     "conservative": null,
+     "obs_bits": 1,
+     "guar_bits": 1,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "logits": {
+     "observed": 3876577,
+     "guaranteed": 70240037,
+     "conservative": 536870912,
+     "obs_bits": 23,
+     "guar_bits": 28,
+     "cons_bits": 31,
+     "obs_le_guar": true
+    },
+    "lrz0": {
+     "observed": 10261,
+     "guaranteed": 33111,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz1": {
+     "observed": 3499,
+     "guaranteed": 42625,
+     "conservative": null,
+     "obs_bits": 13,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz2": {
+     "observed": 8346,
+     "guaranteed": 49251,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw0": {
+     "observed": 12126,
+     "guaranteed": 218116,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw1": {
+     "observed": 29549,
+     "guaranteed": 236012,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw2": {
+     "observed": 24270,
+     "guaranteed": 223563,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z0": {
+     "observed": 343,
+     "guaranteed": 343,
+     "conservative": null,
+     "obs_bits": 10,
+     "guar_bits": 10,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z1": {
+     "observed": 1441,
+     "guaranteed": 9857,
+     "conservative": null,
+     "obs_bits": 12,
+     "guar_bits": 15,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z2": {
+     "observed": 226,
+     "guaranteed": 16483,
+     "conservative": null,
+     "obs_bits": 9,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    }
+   },
+   "bounds_all_observed_within_guaranteed": true,
+   "observed_sat_state_real": [
+    0,
+    0,
+    0
+   ]
+  },
+  "S2": {
+   "cfg": "int_hwcost_S16EF8_B8row",
+   "real": [
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 16
+    },
+    {
+     "T": 16000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 4864000,
+     "scalar_intermediates": 12339200,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     },
+     "clip": 23
+    }
+   ],
+   "extremes": {
+    "sq_fullscale": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 93,
+      "y2": 76,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_min": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 70,
+      "y2": 69,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "dc_max": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "noise_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 20,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "impulse": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 0,
+      "y0": 0,
+      "o0": 0,
+      "state1": 0,
+      "y1": 0,
+      "o1": 0,
+      "state2": 0,
+      "y2": 0,
+      "o2": 0,
+      "P16": 0
+     }
+    },
+    "chirp_full": {
+     "T": 4000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 1216000,
+     "scalar_intermediates": 3084800,
+     "scalar_vs_runint_mism": 0,
+     "runint_sat": {
+      "state0": 2,
+      "y0": 0,
+      "o0": 0,
+      "state1": 6,
+      "y1": 786,
+      "o1": 0,
+      "state2": 0,
+      "y2": 379,
+      "o2": 0,
+      "P16": 3
+     }
+    }
+   },
+   "residual": {
+    "residual_code_min": -128,
+    "residual_code_max": 128,
+    "n_codes": 257,
+    "plus_max_code_T_examples": [
+     -49152,
+     -16384
+    ],
+    "minus_min_code_T_examples": [
+     -49151,
+     -49150,
+     -49149,
+     -49148
+    ],
+    "saturation_growth": {
+     "sq_fullscale": {
+      "sat_state": [
+       0,
+       0,
+       93
+      ],
+      "max_e_frozen": [
+       16384,
+       16384,
+       2225481856
+      ],
+      "max_e_bits_frozen": [
+       16,
+       16,
+       33
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": false
+     },
+     "dc_min": {
+      "sat_state": [
+       0,
+       0,
+       70
+      ],
+      "max_e_frozen": [
+       16384,
+       16384,
+       1169013760
+      ],
+      "max_e_bits_frozen": [
+       16,
+       16,
+       32
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": false
+     },
+     "dc_max": {
+      "sat_state": [
+       0,
+       0,
+       0
+      ],
+      "max_e_frozen": [
+       16384,
+       16384,
+       16384
+      ],
+      "max_e_bits_frozen": [
+       16,
+       16,
+       16
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": true
+     },
+     "noise_full": {
+      "sat_state": [
+       0,
+       0,
+       0
+      ],
+      "max_e_frozen": [
+       16384,
+       16384,
+       16384
+      ],
+      "max_e_bits_frozen": [
+       16,
+       16,
+       16
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": true
+     },
+     "impulse": {
+      "sat_state": [
+       0,
+       0,
+       0
+      ],
+      "max_e_frozen": [
+       16384,
+       16384,
+       16384
+      ],
+      "max_e_bits_frozen": [
+       16,
+       16,
+       16
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": true
+     },
+     "chirp_full": {
+      "sat_state": [
+       41,
+       316,
+       50
+      ],
+      "max_e_frozen": [
+       45921280,
+       259184128,
+       126253568
+      ],
+      "max_e_bits_frozen": [
+       27,
+       29,
+       28
+      ],
+      "max_e_clamped": [
+       16384,
+       16384,
+       16384
+      ],
+      "logits_equal_frozen_vs_clamp": false
+     }
+    },
+    "S2prime_identical_on_real": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "S2prime_scalar_vs_fast_dcmin": {
+     "T": 2000,
+     "scalar_vs_fast_mism": 0,
+     "fast_values_checked": 608000,
+     "scalar_intermediates": 1542400
+    }
+   },
+   "bounds": {
+    "P": {
+     "observed": 822994,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 21,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "PM": {
+     "observed": 35320433498,
+     "guaranteed": 4500173619200,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 44,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "P_per_1s_window": {
+     "observed": null,
+     "guaranteed": 104857600,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 28,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "T0": {
+     "observed": 488741451,
+     "guaranteed": 1524849723,
+     "conservative": 277025406976,
+     "obs_bits": 30,
+     "guar_bits": 32,
+     "cons_bits": 40,
+     "obs_le_guar": true
+    },
+    "T1": {
+     "observed": 331033266,
+     "guaranteed": 2869270254,
+     "conservative": 2201170755584,
+     "obs_bits": 30,
+     "guar_bits": 33,
+     "cons_bits": 43,
+     "obs_le_guar": true
+    },
+    "T2": {
+     "observed": 386769492,
+     "guaranteed": 9976792455,
+     "conservative": 8798240522240,
+     "obs_bits": 30,
+     "guar_bits": 35,
+     "cons_bits": 45,
+     "obs_le_guar": true
+    },
+    "Tpre0": {
+     "observed": 488741451,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 30,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre1": {
+     "observed": 331033266,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 30,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "Tpre2": {
+     "observed": 386769492,
+     "guaranteed": null,
+     "conservative": null,
+     "obs_bits": 30,
+     "guar_bits": null,
+     "cons_bits": null,
+     "obs_le_guar": null
+    },
+    "U0": {
+     "observed": 449795392,
+     "guaranteed": 449795392,
+     "conservative": null,
+     "obs_bits": 30,
+     "guar_bits": 30,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U1": {
+     "observed": 197324701,
+     "guaranteed": 1724998656,
+     "conservative": null,
+     "obs_bits": 29,
+     "guar_bits": 32,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "U2": {
+     "observed": 57408912,
+     "guaranteed": 8867109888,
+     "conservative": null,
+     "obs_bits": 27,
+     "guar_bits": 35,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accB0": {
+     "observed": 4161536,
+     "guaranteed": 4161536,
+     "conservative": 4194304,
+     "obs_bits": 23,
+     "guar_bits": 23,
+     "cons_bits": 24,
+     "obs_le_guar": true
+    },
+    "accB1": {
+     "observed": 1404602,
+     "guaranteed": 17465344,
+     "conservative": 33554432,
+     "obs_bits": 22,
+     "guar_bits": 26,
+     "cons_bits": 27,
+     "obs_le_guar": true
+    },
+    "accB2": {
+     "observed": 420116,
+     "guaranteed": 55017472,
+     "conservative": 134217728,
+     "obs_bits": 20,
+     "guar_bits": 27,
+     "cons_bits": 29,
+     "obs_le_guar": true
+    },
+    "accBM0": {
+     "observed": 263899643904,
+     "guaranteed": 263899643904,
+     "conservative": null,
+     "obs_bits": 39,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM1": {
+     "observed": 75449125805,
+     "guaranteed": 887606247424,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": 41,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accBM2": {
+     "observed": 18783806476,
+     "guaranteed": 2459886190592,
+     "conservative": null,
+     "obs_bits": 36,
+     "guar_bits": 43,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accC0": {
+     "observed": 1231100,
+     "guaranteed": 22162990,
+     "conservative": 268435456,
+     "obs_bits": 22,
+     "guar_bits": 26,
+     "cons_bits": 30,
+     "obs_le_guar": true
+    },
+    "accC1": {
+     "observed": 2586361,
+     "guaranteed": 20684212,
+     "conservative": 134217728,
+     "obs_bits": 23,
+     "guar_bits": 26,
+     "cons_bits": 29,
+     "obs_le_guar": true
+    },
+    "accC2": {
+     "observed": 2696431,
+     "guaranteed": 24937892,
+     "conservative": 67108864,
+     "obs_bits": 23,
+     "guar_bits": 26,
+     "cons_bits": 28,
+     "obs_le_guar": true
+    },
+    "accCM0": {
+     "observed": 50818576900,
+     "guaranteed": 914866064210,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 41,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM1": {
+     "observed": 123780651099,
+     "guaranteed": 989925702108,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": 41,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accCM2": {
+     "observed": 101393894893,
+     "guaranteed": 937739552876,
+     "conservative": null,
+     "obs_bits": 38,
+     "guar_bits": 41,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accS0": {
+     "observed": 4162636,
+     "guaranteed": 4162636,
+     "conservative": 4194304,
+     "obs_bits": 23,
+     "guar_bits": 23,
+     "cons_bits": 24,
+     "obs_le_guar": true
+    },
+    "accS1": {
+     "observed": 1313191,
+     "guaranteed": 8978432,
+     "conservative": 33554432,
+     "obs_bits": 22,
+     "guar_bits": 25,
+     "cons_bits": 27,
+     "obs_le_guar": true
+    },
+    "accS2": {
+     "observed": 420441,
+     "guaranteed": 30703616,
+     "conservative": 134217728,
+     "obs_bits": 20,
+     "guar_bits": 26,
+     "cons_bits": 29,
+     "obs_le_guar": true
+    },
+    "accSM0": {
+     "observed": 183959372748,
+     "guaranteed": 183959372748,
+     "conservative": null,
+     "obs_bits": 39,
+     "guar_bits": 39,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM1": {
+     "observed": 48372703676,
+     "guaranteed": 330729521152,
+     "conservative": null,
+     "obs_bits": 37,
+     "guar_bits": 40,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "accSM2": {
+     "observed": 15146807466,
+     "guaranteed": 1106128470016,
+     "conservative": null,
+     "obs_bits": 35,
+     "guar_bits": 42,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod0": {
+     "observed": null,
+     "guaranteed": 1073250304,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 31,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod1": {
+     "observed": null,
+     "guaranteed": 1073283072,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 31,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "aprod2": {
+     "observed": null,
+     "guaranteed": 1071906816,
+     "conservative": null,
+     "obs_bits": null,
+     "guar_bits": 31,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e0": {
+     "observed": 16384,
+     "guaranteed": 16384,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e1": {
+     "observed": 16384,
+     "guaranteed": 16384,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "e2": {
+     "observed": 16384,
+     "guaranteed": 16384,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "logits": {
+     "observed": 4140759,
+     "guaranteed": 70240037,
+     "conservative": 536870912,
+     "obs_bits": 23,
+     "guar_bits": 28,
+     "cons_bits": 31,
+     "obs_le_guar": true
+    },
+    "lrz0": {
+     "observed": 10267,
+     "guaranteed": 33111,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz1": {
+     "observed": 3498,
+     "guaranteed": 42625,
+     "conservative": null,
+     "obs_bits": 13,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "lrz2": {
+     "observed": 8334,
+     "guaranteed": 49251,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 17,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw0": {
+     "observed": 12116,
+     "guaranteed": 218121,
+     "conservative": null,
+     "obs_bits": 15,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw1": {
+     "observed": 29512,
+     "guaranteed": 236017,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "yraw2": {
+     "observed": 24174,
+     "guaranteed": 223575,
+     "conservative": null,
+     "obs_bits": 16,
+     "guar_bits": 19,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z0": {
+     "observed": 343,
+     "guaranteed": 343,
+     "conservative": null,
+     "obs_bits": 10,
+     "guar_bits": 10,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z1": {
+     "observed": 1442,
+     "guaranteed": 9857,
+     "conservative": null,
+     "obs_bits": 12,
+     "guar_bits": 15,
+     "cons_bits": null,
+     "obs_le_guar": true
+    },
+    "z2": {
+     "observed": 226,
+     "guaranteed": 16483,
+     "conservative": null,
+     "obs_bits": 9,
+     "guar_bits": 16,
+     "cons_bits": null,
+     "obs_le_guar": true
+    }
+   },
+   "bounds_all_observed_within_guaranteed": true,
+   "observed_sat_state_real": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "total_mismatches": 0,
+ "sec": 356.3166608810425,
+ "valid": true
+}

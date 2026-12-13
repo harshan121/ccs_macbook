@@ -1,0 +1,35 @@
+11. Printing statistics.
+
+=== ssm_core2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    23127        - wires
+    29859        - wire bits
+      246        - public wires
+     5368        - public wire bits
+       21        - ports
+      392        - port bits
+    27830 4.62E+05 cells
+     3391 3.08E+04   sg13g2_a21oi_1
+     1290  1.4E+04   sg13g2_a22oi_1
+     2304 2.09E+04   sg13g2_and2_1
+     4216 2.07E+05   sg13g2_dfrbpq_1
+      381 2.07E+03   sg13g2_inv_1
+     1900  34473.6   sg13g2_mux2_1
+     2313 1.68E+04   sg13g2_nand2_1
+      730  6622.56   sg13g2_nand2b_1
+      579  4202.15   sg13g2_nor2_1
+     1199 1.09E+04   sg13g2_nor2b_1
+     3401 3.09E+04   sg13g2_o21ai_1
+      932 8.46E+03   sg13g2_or2_1
+     3135 4.55E+04   sg13g2_xnor2_1
+     2048 2.97E+04   sg13g2_xor2_1
+       11        -   sram_1r1w
+
+   Area for cell type \sram_1r1w is unknown!
+
+   Chip area for module '\ssm_core2': 461774.098800
+     of which used for sequential elements: 206536.780800 (44.73%)
+

@@ -1,0 +1,1 @@
+{"top": "dot16", "params": "-set MODE 1", "area_um2": 52244.59, "cells": 3945, "flops": 226, "crit_ns_slow": 13.67, "crit_ns_typ": 9.607, "fmax_slow_MHz": 73.2, "fmax_typ_MHz": 104.1, "endpoint": "reg", "unresolved": 0}

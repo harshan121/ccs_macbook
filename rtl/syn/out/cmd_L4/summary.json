@@ -1,0 +1,1 @@
+{"top": "ssm_cmd", "params": "", "area_um2": 586969.17, "cells": 36244, "flops": 5162, "crit_ns_slow": 21.558, "crit_ns_typ": 15.068, "fmax_slow_MHz": 46.4, "fmax_typ_MHz": 66.4, "endpoint": "reg", "unresolved": 0}

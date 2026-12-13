@@ -1,0 +1,661 @@
+{
+ "sims": [
+  {
+   "bp": 0,
+   "rc": 0,
+   "end": [
+    "END",
+    "354290"
+   ],
+   "out_of_range_accesses": 0,
+   "cases": [
+    {
+     "name": "P2_run_reset",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 1,
+      "code": 0,
+      "windows": 2,
+      "samples": 100
+     },
+     "logit_words_checked": 72,
+     "logit_mism": 0,
+     "n_writes": 38,
+     "ok": true
+    },
+    {
+     "name": "P3_continue_flush_irq",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 2,
+      "code": 0,
+      "windows": 3,
+      "samples": 70
+     },
+     "logit_words_checked": 108,
+     "logit_mism": 0,
+     "n_writes": 56,
+     "ok": true
+    },
+    {
+     "name": "bad_magic",
+     "expect": 1,
+     "done": true,
+     "last_code": 1,
+     "rec": {
+      "seq": 3,
+      "code": 1,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_version",
+     "expect": 2,
+     "done": true,
+     "last_code": 2,
+     "rec": {
+      "seq": 4,
+      "code": 2,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_op",
+     "expect": 3,
+     "done": true,
+     "last_code": 3,
+     "rec": {
+      "seq": 5,
+      "code": 3,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "reserved_nonzero",
+     "expect": 13,
+     "done": true,
+     "last_code": 13,
+     "rec": {
+      "seq": 6,
+      "code": 13,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_model",
+     "expect": 4,
+     "done": true,
+     "last_code": 4,
+     "rec": {
+      "seq": 7,
+      "code": 4,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_cfg_hash",
+     "expect": 5,
+     "done": true,
+     "last_code": 5,
+     "rec": {
+      "seq": 8,
+      "code": 5,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_state_id",
+     "expect": 6,
+     "done": true,
+     "last_code": 6,
+     "rec": {
+      "seq": 9,
+      "code": 6,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "duplicate_seq",
+     "expect": 12,
+     "done": true,
+     "last_code": 12,
+     "rec": {
+      "seq": 2,
+      "code": 12,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "misaligned_in",
+     "expect": 8,
+     "done": true,
+     "last_code": 8,
+     "rec": {
+      "seq": 10,
+      "code": 8,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "zero_length",
+     "expect": 7,
+     "done": true,
+     "last_code": 7,
+     "rec": {
+      "seq": 11,
+      "code": 7,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "out_of_range",
+     "expect": 9,
+     "done": true,
+     "last_code": 9,
+     "rec": {
+      "seq": 12,
+      "code": 9,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "capacity_overflow",
+     "expect": 11,
+     "done": true,
+     "last_code": 11,
+     "rec": {
+      "seq": 13,
+      "code": 11,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "overlap_in_out",
+     "expect": 10,
+     "done": true,
+     "last_code": 10,
+     "rec": {
+      "seq": 14,
+      "code": 10,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "fatal_status_addr",
+     "expect": 65535,
+     "done": true,
+     "last_code": 65535,
+     "writes": 0,
+     "ok": true
+    },
+    {
+     "name": "P3_continue_nowflush",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 16,
+      "code": 0,
+      "windows": 1,
+      "samples": 50
+     },
+     "logit_words_checked": 36,
+     "logit_mism": 0,
+     "n_writes": 20,
+     "ok": true
+    },
+    {
+     "name": "win_change_midwindow",
+     "expect": 7,
+     "done": true,
+     "last_code": 7,
+     "rec": {
+      "seq": 17,
+      "code": 7,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "abort_during_run",
+     "expect": 14,
+     "done": true,
+     "last_code": 14,
+     "rec": {
+      "seq": 18,
+      "code": 14,
+      "windows": 1,
+      "samples": 57
+     },
+     "logit_words_checked": 36,
+     "logit_mism": 0,
+     "n_writes": 20,
+     "ok": true
+    },
+    {
+     "name": "run_on_undefined_state",
+     "expect": 6,
+     "done": true,
+     "last_code": 6,
+     "rec": {
+      "seq": 19,
+      "code": 6,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "reset_state_op",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 20,
+      "code": 0,
+      "windows": 0,
+      "samples": 0
+     },
+     "logit_words_checked": 0,
+     "logit_mism": 0,
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "P3_after_reset_flush",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 21,
+      "code": 0,
+      "windows": 2,
+      "samples": 45
+     },
+     "logit_words_checked": 72,
+     "logit_mism": 0,
+     "n_writes": 38,
+     "ok": true
+    }
+   ],
+   "fails": 0,
+   "cycles": 354290
+  },
+  {
+   "bp": 1,
+   "rc": 0,
+   "end": [
+    "END",
+    "354775"
+   ],
+   "out_of_range_accesses": 0,
+   "cases": [
+    {
+     "name": "P2_run_reset",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 1,
+      "code": 0,
+      "windows": 2,
+      "samples": 100
+     },
+     "logit_words_checked": 72,
+     "logit_mism": 0,
+     "n_writes": 38,
+     "ok": true
+    },
+    {
+     "name": "P3_continue_flush_irq",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 2,
+      "code": 0,
+      "windows": 3,
+      "samples": 70
+     },
+     "logit_words_checked": 108,
+     "logit_mism": 0,
+     "n_writes": 56,
+     "ok": true
+    },
+    {
+     "name": "bad_magic",
+     "expect": 1,
+     "done": true,
+     "last_code": 1,
+     "rec": {
+      "seq": 3,
+      "code": 1,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_version",
+     "expect": 2,
+     "done": true,
+     "last_code": 2,
+     "rec": {
+      "seq": 4,
+      "code": 2,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_op",
+     "expect": 3,
+     "done": true,
+     "last_code": 3,
+     "rec": {
+      "seq": 5,
+      "code": 3,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "reserved_nonzero",
+     "expect": 13,
+     "done": true,
+     "last_code": 13,
+     "rec": {
+      "seq": 6,
+      "code": 13,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_model",
+     "expect": 4,
+     "done": true,
+     "last_code": 4,
+     "rec": {
+      "seq": 7,
+      "code": 4,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_cfg_hash",
+     "expect": 5,
+     "done": true,
+     "last_code": 5,
+     "rec": {
+      "seq": 8,
+      "code": 5,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "bad_state_id",
+     "expect": 6,
+     "done": true,
+     "last_code": 6,
+     "rec": {
+      "seq": 9,
+      "code": 6,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "duplicate_seq",
+     "expect": 12,
+     "done": true,
+     "last_code": 12,
+     "rec": {
+      "seq": 2,
+      "code": 12,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "misaligned_in",
+     "expect": 8,
+     "done": true,
+     "last_code": 8,
+     "rec": {
+      "seq": 10,
+      "code": 8,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "zero_length",
+     "expect": 7,
+     "done": true,
+     "last_code": 7,
+     "rec": {
+      "seq": 11,
+      "code": 7,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "out_of_range",
+     "expect": 9,
+     "done": true,
+     "last_code": 9,
+     "rec": {
+      "seq": 12,
+      "code": 9,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "capacity_overflow",
+     "expect": 11,
+     "done": true,
+     "last_code": 11,
+     "rec": {
+      "seq": 13,
+      "code": 11,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "overlap_in_out",
+     "expect": 10,
+     "done": true,
+     "last_code": 10,
+     "rec": {
+      "seq": 14,
+      "code": 10,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "fatal_status_addr",
+     "expect": 65535,
+     "done": true,
+     "last_code": 65535,
+     "writes": 0,
+     "ok": true
+    },
+    {
+     "name": "P3_continue_nowflush",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 16,
+      "code": 0,
+      "windows": 1,
+      "samples": 50
+     },
+     "logit_words_checked": 36,
+     "logit_mism": 0,
+     "n_writes": 20,
+     "ok": true
+    },
+    {
+     "name": "win_change_midwindow",
+     "expect": 7,
+     "done": true,
+     "last_code": 7,
+     "rec": {
+      "seq": 17,
+      "code": 7,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "abort_during_run",
+     "expect": 14,
+     "done": true,
+     "last_code": 14,
+     "rec": {
+      "seq": 18,
+      "code": 14,
+      "windows": 1,
+      "samples": 57
+     },
+     "logit_words_checked": 36,
+     "logit_mism": 0,
+     "n_writes": 20,
+     "ok": true
+    },
+    {
+     "name": "run_on_undefined_state",
+     "expect": 6,
+     "done": true,
+     "last_code": 6,
+     "rec": {
+      "seq": 19,
+      "code": 6,
+      "windows": 0,
+      "samples": 0
+     },
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "reset_state_op",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 20,
+      "code": 0,
+      "windows": 0,
+      "samples": 0
+     },
+     "logit_words_checked": 0,
+     "logit_mism": 0,
+     "n_writes": 2,
+     "ok": true
+    },
+    {
+     "name": "P3_after_reset_flush",
+     "expect": 0,
+     "done": true,
+     "last_code": 0,
+     "rec": {
+      "seq": 21,
+      "code": 0,
+      "windows": 2,
+      "samples": 45
+     },
+     "logit_words_checked": 72,
+     "logit_mism": 0,
+     "n_writes": 38,
+     "ok": true
+    }
+   ],
+   "fails": 0,
+   "cycles": 354775
+  }
+ ],
+ "fails": 0,
+ "sec": 8.187719583511353,
+ "valid": true
+}

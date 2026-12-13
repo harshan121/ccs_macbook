@@ -1,0 +1,20 @@
+pilot_clip {'name': 'pilot_clip', 'rc': 0, 'samples': 600, 'busy_cycles': 409835, 'handshakes': 35, 'win': 16000, 'bp': 0, 'windows': 1, 'total_checked': 271814, 'total_mism': 0, 'cycles_per_sample': 683.0583333333333}
+pilot_bp {'name': 'pilot_bp', 'rc': 0, 'samples': 500, 'busy_cycles': 342224, 'handshakes': 70, 'win': 16000, 'bp': 1, 'windows': 2, 'total_checked': 226668, 'total_mism': 0, 'cycles_per_sample': 684.448}
+TOTAL 498482 mism 0 8.4
+GUARD A3v2_rtl_pilot_L8: cpu 8.68s wall 8.73s rc 0 ok cumulative 2127.00s (limit 300)
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+{"top": "ssm_core2", "params": "", "area_um2": 512400.55, "cells": 31407, "flops": 4469, "crit_ns_slow": 20.261, "crit_ns_typ": 16.202, "fmax_slow_MHz": 49.4, "fmax_typ_MHz": 61.7, "endpoint": "reg", "unresolved": 0}
+GUARD A3v2_synth_core2_L8: cpu 39.79s wall 40.03s rc 0 ok cumulative 2166.79s (limit 900)
+pilot_clip {'name': 'pilot_clip', 'rc': 0, 'samples': 600, 'busy_cycles': 333255, 'handshakes': 35, 'win': 16000, 'bp': 0, 'windows': 1, 'total_checked': 271814, 'total_mism': 0, 'cycles_per_sample': 555.425}
+pilot_bp {'name': 'pilot_bp', 'rc': 0, 'samples': 500, 'busy_cycles': 278249, 'handshakes': 70, 'win': 16000, 'bp': 1, 'windows': 2, 'total_checked': 226668, 'total_mism': 0, 'cycles_per_sample': 556.498}
+TOTAL 498482 mism 0 9.4
+GUARD A3v2_rtl_pilot_L16: cpu 9.71s wall 9.85s rc 0 ok cumulative 2176.50s (limit 300)
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+Warning: Replacing memory \snap with list of registers. See ssm_core2.v:142
+Warning: Replacing memory \acc with list of registers. See ssm_core2.v:86
+{"top": "ssm_core2", "params": "", "area_um2": 612207.1, "cells": 38562, "flops": 4979, "crit_ns_slow": 21.547, "crit_ns_typ": 16.911, "fmax_slow_MHz": 46.4, "fmax_typ_MHz": 59.1, "endpoint": "reg", "unresolved": 0}
+GUARD A3v2_synth_core2_L16: cpu 54.13s wall 54.31s rc 0 ok cumulative 2230.63s (limit 900)

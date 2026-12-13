@@ -1,0 +1,987 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `s_slow.ys' --
+
+1. Executing Verilog-2005 frontend: dot16.v
+Parsing SystemVerilog input from `dot16.v' to AST representation.
+Generating RTLIL representation for module `\dot16'.
+Successfully finished Verilog frontend.
+Parameter \MODE = 2
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\dot16'.
+Parameter \MODE = 2
+Generating RTLIL representation for module `$paramod\dot16\MODE=s32'00000000000000000000000000000010'.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \dot16
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \dot16
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 16 empty switches in `\dot16.$dot16.v:23$proc$153'.
+Cleaned up 16 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 86 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~1 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dot16.$dot16.v:24$proc$266'.
+     1/1: $0\acc[31:0]
+Creating decoders for process `\dot16.$dot16.v:23$proc$153'.
+Creating decoders for process `\dot16.$dot16.v:10$proc$152'.
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\dot16.\i' from process `\dot16.$dot16.v:23$proc$153'.
+No latch inferred for signal `\dot16.\s' from process `\dot16.$dot16.v:23$proc$153'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dot16.\acc' using process `\dot16.$dot16.v:24$proc$266'.
+  created $dff cell `$procdff$272' with positive edge clock.
+Creating register for signal `\dot16.\a' using process `\dot16.$dot16.v:10$proc$152'.
+  created $dff cell `$procdff$273' with positive edge clock.
+Creating register for signal `\dot16.\w' using process `\dot16.$dot16.v:10$proc$152'.
+  created $dff cell `$procdff$274' with positive edge clock.
+Creating register for signal `\dot16.\clr_r' using process `\dot16.$dot16.v:10$proc$152'.
+  created $dff cell `$procdff$275' with positive edge clock.
+Creating register for signal `\dot16.\en_r' using process `\dot16.$dot16.v:10$proc$152'.
+  created $dff cell `$procdff$276' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\dot16.$dot16.v:24$proc$266'.
+Removing empty process `dot16.$dot16.v:24$proc$266'.
+Removing empty process `dot16.$dot16.v:23$proc$153'.
+Removing empty process `dot16.$dot16.v:10$proc$152'.
+Cleaned up 1 empty switch.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module dot16...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+<suppressed ~1 debug messages>
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module dot16...
+Found and reported 0 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 0 unused cells and 107 unused wires.
+<suppressed ~3 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 39 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 39 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing FSM pass (extract and optimize FSM).
+
+3.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.10. Executing OPT pass (performing simple optimizations).
+
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 39 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 39 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$272 ($dff) from module dot16 (D = $dot16.v:24$ternary$269_Y, Q = \acc).
+
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+3.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 38 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$219 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$219 ($mul).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$222 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$222 ($mul).
+Removed top 10 bits (of 20) from port A of cell dot16.$dot16.v:23$add$223 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$223 ($add).
+Removed top 9 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$223 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$225 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$225 ($mul).
+Removed top 9 bits (of 20) from port A of cell dot16.$dot16.v:23$add$226 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$226 ($add).
+Removed top 8 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$226 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$228 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$228 ($mul).
+Removed top 8 bits (of 20) from port A of cell dot16.$dot16.v:23$add$229 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$229 ($add).
+Removed top 7 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$229 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$231 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$231 ($mul).
+Removed top 7 bits (of 20) from port A of cell dot16.$dot16.v:23$add$232 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$232 ($add).
+Removed top 6 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$232 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$234 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$234 ($mul).
+Removed top 6 bits (of 20) from port A of cell dot16.$dot16.v:23$add$235 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$235 ($add).
+Removed top 5 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$235 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$237 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$237 ($mul).
+Removed top 5 bits (of 20) from port A of cell dot16.$dot16.v:23$add$238 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$238 ($add).
+Removed top 4 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$238 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$240 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$240 ($mul).
+Removed top 4 bits (of 20) from port A of cell dot16.$dot16.v:23$add$241 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$241 ($add).
+Removed top 3 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$241 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$243 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$243 ($mul).
+Removed top 3 bits (of 20) from port A of cell dot16.$dot16.v:23$add$244 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$244 ($add).
+Removed top 2 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$244 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$246 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$246 ($mul).
+Removed top 2 bits (of 20) from port A of cell dot16.$dot16.v:23$add$247 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$247 ($add).
+Removed top 1 bits (of 20) from port Y of cell dot16.$dot16.v:23$add$247 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$249 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$249 ($mul).
+Removed top 1 bits (of 20) from port A of cell dot16.$dot16.v:23$add$250 ($add).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$250 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$252 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$252 ($mul).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$253 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$255 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$255 ($mul).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$256 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$258 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$258 ($mul).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$259 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$261 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$261 ($mul).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$262 ($add).
+Removed top 14 bits (of 16) from port A of cell dot16.$dot16.v:16$mul$264 ($mul).
+Removed top 6 bits (of 16) from port Y of cell dot16.$dot16.v:16$mul$264 ($mul).
+Removed top 6 bits (of 16) from port B of cell dot16.$dot16.v:23$add$265 ($add).
+
+3.12. Executing PEEPOPT pass (run peephole optimizers).
+
+3.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.14. Executing BOOTH pass (map to Booth multipliers).
+Mapped 0 multipliers.
+<suppressed ~16 debug messages>
+
+3.15. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module dot16:
+  creating $macc model for $dot16.v:24$add$267 ($add).
+  creating $macc model for $dot16.v:23$add$265 ($add).
+  creating $macc model for $dot16.v:16$mul$264 ($mul).
+  creating $macc model for $dot16.v:23$add$262 ($add).
+  creating $macc model for $dot16.v:16$mul$261 ($mul).
+  creating $macc model for $dot16.v:23$add$259 ($add).
+  creating $macc model for $dot16.v:16$mul$258 ($mul).
+  creating $macc model for $dot16.v:23$add$256 ($add).
+  creating $macc model for $dot16.v:16$mul$255 ($mul).
+  creating $macc model for $dot16.v:23$add$253 ($add).
+  creating $macc model for $dot16.v:16$mul$252 ($mul).
+  creating $macc model for $dot16.v:23$add$250 ($add).
+  creating $macc model for $dot16.v:16$mul$249 ($mul).
+  creating $macc model for $dot16.v:23$add$247 ($add).
+  creating $macc model for $dot16.v:16$mul$246 ($mul).
+  creating $macc model for $dot16.v:23$add$244 ($add).
+  creating $macc model for $dot16.v:16$mul$243 ($mul).
+  creating $macc model for $dot16.v:23$add$241 ($add).
+  creating $macc model for $dot16.v:16$mul$240 ($mul).
+  creating $macc model for $dot16.v:23$add$238 ($add).
+  creating $macc model for $dot16.v:16$mul$237 ($mul).
+  creating $macc model for $dot16.v:23$add$235 ($add).
+  creating $macc model for $dot16.v:16$mul$234 ($mul).
+  creating $macc model for $dot16.v:23$add$232 ($add).
+  creating $macc model for $dot16.v:16$mul$231 ($mul).
+  creating $macc model for $dot16.v:23$add$229 ($add).
+  creating $macc model for $dot16.v:16$mul$228 ($mul).
+  creating $macc model for $dot16.v:23$add$226 ($add).
+  creating $macc model for $dot16.v:16$mul$225 ($mul).
+  creating $macc model for $dot16.v:23$add$223 ($add).
+  creating $macc model for $dot16.v:16$mul$222 ($mul).
+  creating $macc model for $dot16.v:16$mul$219 ($mul).
+  merging $macc model for $dot16.v:16$mul$219 into $dot16.v:23$add$223.
+  merging $macc model for $dot16.v:16$mul$222 into $dot16.v:23$add$223.
+  merging $macc model for $dot16.v:23$add$223 into $dot16.v:23$add$226.
+  merging $macc model for $dot16.v:16$mul$225 into $dot16.v:23$add$226.
+  merging $macc model for $dot16.v:23$add$226 into $dot16.v:23$add$229.
+  merging $macc model for $dot16.v:16$mul$228 into $dot16.v:23$add$229.
+  merging $macc model for $dot16.v:23$add$229 into $dot16.v:23$add$232.
+  merging $macc model for $dot16.v:16$mul$231 into $dot16.v:23$add$232.
+  merging $macc model for $dot16.v:23$add$232 into $dot16.v:23$add$235.
+  merging $macc model for $dot16.v:16$mul$234 into $dot16.v:23$add$235.
+  merging $macc model for $dot16.v:23$add$235 into $dot16.v:23$add$238.
+  merging $macc model for $dot16.v:16$mul$237 into $dot16.v:23$add$238.
+  merging $macc model for $dot16.v:23$add$238 into $dot16.v:23$add$241.
+  merging $macc model for $dot16.v:16$mul$240 into $dot16.v:23$add$241.
+  merging $macc model for $dot16.v:23$add$241 into $dot16.v:23$add$244.
+  merging $macc model for $dot16.v:16$mul$243 into $dot16.v:23$add$244.
+  merging $macc model for $dot16.v:23$add$244 into $dot16.v:23$add$247.
+  merging $macc model for $dot16.v:16$mul$246 into $dot16.v:23$add$247.
+  merging $macc model for $dot16.v:23$add$247 into $dot16.v:23$add$250.
+  merging $macc model for $dot16.v:16$mul$249 into $dot16.v:23$add$250.
+  merging $macc model for $dot16.v:23$add$250 into $dot16.v:23$add$253.
+  merging $macc model for $dot16.v:16$mul$252 into $dot16.v:23$add$253.
+  merging $macc model for $dot16.v:23$add$253 into $dot16.v:23$add$256.
+  merging $macc model for $dot16.v:16$mul$255 into $dot16.v:23$add$256.
+  merging $macc model for $dot16.v:23$add$256 into $dot16.v:23$add$259.
+  merging $macc model for $dot16.v:16$mul$258 into $dot16.v:23$add$259.
+  merging $macc model for $dot16.v:23$add$259 into $dot16.v:23$add$262.
+  merging $macc model for $dot16.v:16$mul$261 into $dot16.v:23$add$262.
+  merging $macc model for $dot16.v:23$add$262 into $dot16.v:23$add$265.
+  merging $macc model for $dot16.v:16$mul$264 into $dot16.v:23$add$265.
+  creating $alu model for $macc $dot16.v:24$add$267.
+  creating $macc cell for $dot16.v:23$add$265: $auto$alumacc.cc:427:replace_macc$278
+  creating $alu cell for $dot16.v:24$add$267: $auto$alumacc.cc:578:replace_alu$279
+  created 1 $alu and 1 $macc cells.
+
+3.16. Executing SHARE pass (SAT-based resource sharing).
+Found 16 cells in module dot16 that may be considered for resource sharing.
+  Analyzing resource sharing options for $dot16.v:16$mul$219 ($mul):
+    Found cell that is never activated: $dot16.v:23$add$262
+    Found cell that is never activated: $dot16.v:23$add$259
+    Found cell that is never activated: $dot16.v:23$add$256
+    Found cell that is never activated: $dot16.v:23$add$253
+    Found cell that is never activated: $dot16.v:23$add$250
+    Found cell that is never activated: $dot16.v:23$add$247
+    Found cell that is never activated: $dot16.v:23$add$244
+    Found cell that is never activated: $dot16.v:23$add$241
+    Found cell that is never activated: $dot16.v:23$add$238
+    Found cell that is never activated: $dot16.v:23$add$235
+    Found cell that is never activated: $dot16.v:23$add$232
+    Found cell that is never activated: $dot16.v:23$add$229
+    Found cell that is never activated: $dot16.v:23$add$226
+    Found cell that is never activated: $dot16.v:23$add$223
+    Found cell that is never activated: $dot16.v:16$mul$219
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$222 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$222
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$225 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$225
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$228 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$228
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$231 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$231
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$234 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$234
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$237 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$237
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$240 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$240
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$243 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$243
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$246 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$246
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$249 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$249
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$252 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$252
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$255 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$255
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$258 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$258
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$261 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$261
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $dot16.v:16$mul$264 ($mul):
+    Found cell that is never activated: $dot16.v:16$mul$264
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 30 cells in module dot16:
+  Removing cell $dot16.v:16$mul$264 ($mul).
+  Removing cell $dot16.v:16$mul$261 ($mul).
+  Removing cell $dot16.v:16$mul$258 ($mul).
+  Removing cell $dot16.v:16$mul$255 ($mul).
+  Removing cell $dot16.v:16$mul$252 ($mul).
+  Removing cell $dot16.v:16$mul$249 ($mul).
+  Removing cell $dot16.v:16$mul$246 ($mul).
+  Removing cell $dot16.v:16$mul$243 ($mul).
+  Removing cell $dot16.v:16$mul$240 ($mul).
+  Removing cell $dot16.v:16$mul$237 ($mul).
+  Removing cell $dot16.v:16$mul$234 ($mul).
+  Removing cell $dot16.v:16$mul$231 ($mul).
+  Removing cell $dot16.v:16$mul$228 ($mul).
+  Removing cell $dot16.v:16$mul$225 ($mul).
+  Removing cell $dot16.v:16$mul$222 ($mul).
+  Removing cell $dot16.v:16$mul$219 ($mul).
+  Removing cell $dot16.v:23$add$223 ($add).
+  Removing cell $dot16.v:23$add$226 ($add).
+  Removing cell $dot16.v:23$add$229 ($add).
+  Removing cell $dot16.v:23$add$232 ($add).
+  Removing cell $dot16.v:23$add$235 ($add).
+  Removing cell $dot16.v:23$add$238 ($add).
+  Removing cell $dot16.v:23$add$241 ($add).
+  Removing cell $dot16.v:23$add$244 ($add).
+  Removing cell $dot16.v:23$add$247 ($add).
+  Removing cell $dot16.v:23$add$250 ($add).
+  Removing cell $dot16.v:23$add$253 ($add).
+  Removing cell $dot16.v:23$add$256 ($add).
+  Removing cell $dot16.v:23$add$259 ($add).
+  Removing cell $dot16.v:23$add$262 ($add).
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+3.17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.17.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.17.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 0 unused cells and 30 unused wires.
+<suppressed ~1 debug messages>
+
+3.17.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.17.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.17.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+3.17.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.17.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.17.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.17.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.17.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.18. Executing MEMORY pass.
+
+3.18.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.18.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.18.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.18.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.18.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.18.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.18.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.18.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.18.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.20. Executing OPT pass (performing simple optimizations).
+
+3.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.20.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.20.5. Finished fast OPT passes.
+
+3.21. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dot16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+3.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dot16.
+Performed a total of 0 changes.
+
+3.22.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 8 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Removed a total of 0 cells.
+
+3.22.6. Executing OPT_SHARE pass.
+
+3.22.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+
+3.22.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+
+3.22.10. Finished fast OPT passes. (There is nothing left to do.)
+
+3.23. Executing TECHMAP pass (map to technology primitives).
+
+3.23.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.23.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \a [7:0] * \w [1:0] (8x2 bits, signed)
+  add \a [15:8] * \w [3:2] (8x2 bits, signed)
+  add \a [23:16] * \w [5:4] (8x2 bits, signed)
+  add \a [31:24] * \w [7:6] (8x2 bits, signed)
+  add \a [39:32] * \w [9:8] (8x2 bits, signed)
+  add \a [47:40] * \w [11:10] (8x2 bits, signed)
+  add \a [55:48] * \w [13:12] (8x2 bits, signed)
+  add \a [63:56] * \w [15:14] (8x2 bits, signed)
+  add \a [71:64] * \w [17:16] (8x2 bits, signed)
+  add \a [79:72] * \w [19:18] (8x2 bits, signed)
+  add \a [87:80] * \w [21:20] (8x2 bits, signed)
+  add \a [95:88] * \w [23:22] (8x2 bits, signed)
+  add \a [103:96] * \w [25:24] (8x2 bits, signed)
+  add \a [111:104] * \w [27:26] (8x2 bits, signed)
+  add \a [119:112] * \w [29:28] (8x2 bits, signed)
+  add \a [127:120] * \w [31:30] (8x2 bits, signed)
+  packed 30 (15) bits / 15 words into adder tree
+Using template $paramod$9e063c849228667263119758c3ef2ce4bde04054\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010100 for cells of type $fa.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~844 debug messages>
+
+3.24. Executing OPT pass (performing simple optimizations).
+
+3.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dot16.
+<suppressed ~355 debug messages>
+
+3.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dot16'.
+Computing hashes of 4557 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 4189 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 4013 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3771 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3551 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3441 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3301 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3161 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3091 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 3001 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2911 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2866 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2818 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2770 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2746 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2718 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2690 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2676 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2664 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2652 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2646 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2636 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2626 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2621 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2613 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2605 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2601 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2592 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2590 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+Computing hashes of 2589 cells of `\dot16'.
+Finding duplicate cells in `\dot16'.
+<suppressed ~5904 debug messages>
+Removed a total of 1968 cells.
+
+3.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 68 unused cells and 399 unused wires.
+<suppressed ~69 debug messages>
+
+3.24.5. Finished fast OPT passes.
+
+3.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `dot16'. Setting top module to dot16.
+
+3.25.1. Analyzing design hierarchy..
+Top module:  \dot16
+
+3.25.2. Analyzing design hierarchy..
+Top module:  \dot16
+Removed 0 unused modules.
+
+3.26. Printing statistics.
+
+=== dot16 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      431 wires
+     5458 wire bits
+       60 public wires
+      825 public wire bits
+        6 ports
+      195 port bits
+     2521 cells
+     1050   $_AND_
+       32   $_DFFE_PP_
+      162   $_DFF_P_
+       32   $_MUX_
+      128   $_NOT_
+      388   $_OR_
+      729   $_XOR_
+
+3.27. Executing CHECK pass (checking for obvious problems).
+Checking module dot16...
+Found and reported 0 problems.
+
+4. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sg13g2_dfrbpq_1 (noninv, pins=4, area=48.99) is a direct match for cell type $_DFF_PN0_.
+  cell sg13g2_dlhq_1 (noninv, pins=3, area=30.84) is a direct match for cell type $_DLATCH_P_.
+  cell sg13g2_dllrq_1 (noninv, pins=4, area=29.03) is a direct match for cell type $_DLATCH_NN0_.
+  cell sg13g2_dlhrq_1 (noninv, pins=4, area=27.22) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    unmapped dff/dlatch cell: $_DFF_P_
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sg13g2_dfrbpq_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PN1_
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    unmapped dff/dlatch cell: $_DFFSR_PNN_
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    unmapped dff/dlatch cell: $_DLATCH_N_
+    \sg13g2_dlhq_1 _DLATCH_P_ (.D( D), .GATE( E), .Q( Q));
+    \sg13g2_dllrq_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sg13g2_dlhrq_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+4.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~4 debug messages>
+Mapping DFF/DLATCH cells in module `\dot16':
+  mapped 194 $_DFF_PN0_ cells to \sg13g2_dfrbpq_1 cells.
+
+5. Executing ABC pass (technology mapping using ABC).
+
+5.1. Summary of detected clock domains:
+  2553 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+5.2. Extracting gate netlist of module `\dot16' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+5.2.1. Executed ABC.
+Extracted 2359 gates and 2553 wires to a netlist network with 194 inputs and 32 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+
+5.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      268
+ABC RESULTS:            ANDNOT cells:      204
+ABC RESULTS:              AOI3 cells:       95
+ABC RESULTS:              AOI4 cells:       20
+ABC RESULTS:               MUX cells:       27
+ABC RESULTS:              NAND cells:      345
+ABC RESULTS:               NOR cells:       20
+ABC RESULTS:               NOT cells:       26
+ABC RESULTS:              OAI3 cells:      112
+ABC RESULTS:                OR cells:       79
+ABC RESULTS:             ORNOT cells:       28
+ABC RESULTS:              XNOR cells:      271
+ABC RESULTS:               XOR cells:      368
+ABC RESULTS:        internal signals:     2327
+ABC RESULTS:           input signals:      194
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+Removing global temp directory.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 0 unused cells and 598 unused wires.
+<suppressed ~2 debug messages>
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/syn/techmap_sg13g2.v
+Parsing Verilog input from `/home/harshan/research/r25_native_numerical_hardware_qualification/rtl/syn/techmap_sg13g2.v' to AST representation.
+Generating RTLIL representation for module `$_NOT_'.
+Generating RTLIL representation for module `$_AND_'.
+Generating RTLIL representation for module `$_OR_'.
+Generating RTLIL representation for module `$_NAND_'.
+Generating RTLIL representation for module `$_NOR_'.
+Generating RTLIL representation for module `$_XOR_'.
+Generating RTLIL representation for module `$_XNOR_'.
+Generating RTLIL representation for module `$_ANDNOT_'.
+Generating RTLIL representation for module `$_ORNOT_'.
+Generating RTLIL representation for module `$_MUX_'.
+Generating RTLIL representation for module `$_AOI3_'.
+Generating RTLIL representation for module `$_OAI3_'.
+Generating RTLIL representation for module `$_AOI4_'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using template $_MUX_ for cells of type $_MUX_.
+Using template $_ANDNOT_ for cells of type $_ANDNOT_.
+Using template $_AND_ for cells of type $_AND_.
+Using template $_OR_ for cells of type $_OR_.
+Using template $_ORNOT_ for cells of type $_ORNOT_.
+Using template $_XOR_ for cells of type $_XOR_.
+Using template $_XNOR_ for cells of type $_XNOR_.
+Using template $_NAND_ for cells of type $_NAND_.
+Using template $_NOR_ for cells of type $_NOR_.
+Using template $_AOI3_ for cells of type $_AOI3_.
+Using template $_OAI3_ for cells of type $_OAI3_.
+Using template $_NOT_ for cells of type $_NOT_.
+Using template $_AOI4_ for cells of type $_AOI4_.
+No more expansions possible.
+<suppressed ~1878 debug messages>
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dot16..
+Removed 0 unused cells and 5837 unused wires.
+<suppressed ~1 debug messages>
+
+9. Executing Liberty frontend: /home/harshan/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+Imported 84 cell types from liberty file.
+
+10. Printing statistics.
+
+=== dot16 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1922        - wires
+     2668        - wire bits
+       59        - public wires
+      805        - public wire bits
+        6        - ports
+      195        - port bits
+     2057 2.94E+04 cells
+       95   861.84   sg13g2_a21oi_1
+       20  216.972   sg13g2_a22oi_1
+      268 2.43E+03   sg13g2_and2_1
+      194  9.5E+03   sg13g2_dfrbpq_1
+       26  141.523   sg13g2_inv_1
+       27  489.888   sg13g2_mux2_1
+      345  2.5E+03   sg13g2_nand2_1
+       28  254.016   sg13g2_nand2b_1
+       20  145.152   sg13g2_nor2_1
+      204 1.85E+03   sg13g2_nor2b_1
+      112 1.02E+03   sg13g2_o21ai_1
+       79  716.688   sg13g2_or2_1
+      271 3.93E+03   sg13g2_xnor2_1
+      368 5.34E+03   sg13g2_xor2_1
+
+   Chip area for module '\dot16': 29407.039200
+     of which used for sequential elements: 9503.827200 (32.32%)
+
+12. Executing JSON backend.
+
+End of script. Logfile hash: c19e064d62, time: 4.96s, user: 4.96s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 91% 1x abc (4 sec), 1% 2x techmap (0 sec), ...

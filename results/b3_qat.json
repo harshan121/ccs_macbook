@@ -1,0 +1,92 @@
+{
+ "recipe": "R25 B7/HB3/HB4: bounded QAT on Fashion-MNIST (local copy ~/hdc-r4a/data/raw/fmnist), MLP 784-256-256-10, identical recipe for every\nweight format; 2 seeds. All three layers use the same weight format (no high-precision first/last layer); activations int8 fake-quant\n(LSQ scale, unsigned 0..127 after ReLU; input pixels 0..127 levels) for every quantized variant; FP32 has no quantization.\nWeight quantizer: per-output-channel learnable scale (LSQ, init 2*mean|w|/sqrt(qmax)), projection to the format's level set, STE.\nRecipe (v2): Adam 1e-3 (quantizer scales 1e-5), cosine to 0, 3 epochs (budget), batch 128, torch 1 thread. Train on 55k, select nothing (no early stopping), report test on 10k.\nusage: b3_qat.py [pilot]",
+ "acc": {
+  "fp32": {
+   "seeds": [
+    86.58000230789185,
+    86.64000034332275
+   ],
+   "mean": 86.6100013256073
+  },
+  "int8": {
+   "seeds": [
+    86.80999875068665,
+    86.50000095367432
+   ],
+   "mean": 86.65499985218048
+  },
+  "int4": {
+   "seeds": [
+    86.82000041007996,
+    86.40000224113464
+   ],
+   "mean": 86.6100013256073
+  },
+  "int2": {
+   "seeds": [
+    84.89000201225281,
+    84.78000164031982
+   ],
+   "mean": 84.83500182628632
+  },
+  "ternary": {
+   "seeds": [
+    85.25999784469604,
+    85.07000207901001
+   ],
+   "mean": 85.16499996185303
+  },
+  "binary": {
+   "seeds": [
+    86.11000180244446,
+    85.98999977111816
+   ],
+   "mean": 86.05000078678131
+  },
+  "set5": {
+   "seeds": [
+    86.03000044822693,
+    85.83999872207642
+   ],
+   "mean": 85.93499958515167
+  },
+  "pow2": {
+   "seeds": [
+    86.41999959945679,
+    86.15999817848206
+   ],
+   "mean": 86.28999888896942
+  }
+ },
+ "sec_per_run": {
+  "fp32_s0": 3.973635673522949,
+  "fp32_s1": 3.412047863006592,
+  "int8_s0": 8.827109813690186,
+  "int8_s1": 8.917672634124756,
+  "int4_s0": 9.175283908843994,
+  "int4_s1": 9.513205766677856,
+  "int2_s0": 12.491878032684326,
+  "int2_s1": 12.746026515960693,
+  "ternary_s0": 15.982399702072144,
+  "ternary_s1": 16.132415056228638,
+  "binary_s0": 14.409449338912964,
+  "binary_s1": 14.580408811569214,
+  "set5_s0": 10.881648302078247,
+  "set5_s1": 11.059396743774414,
+  "pow2_s0": 21.779372692108154,
+  "pow2_s1": 21.80100417137146
+ },
+ "delta_vs_int8_pp": {
+  "fp32": -0.04499852657318115,
+  "int8": 0.0,
+  "int4": -0.04499852657318115,
+  "int2": -1.819998025894165,
+  "ternary": -1.4899998903274536,
+  "binary": -0.6049990653991699,
+  "set5": -0.7200002670288086,
+  "pow2": -0.36500096321105957
+ },
+ "int4_minus_ternary_pp": 1.4450013637542725,
+ "sec": 196.0982472896576,
+ "valid": true
+}

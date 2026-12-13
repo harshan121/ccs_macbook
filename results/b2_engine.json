@@ -1,0 +1,1718 @@
+{
+ "doc": "R25 B5/B6 (HB2, HB4): complete dense-engine model at matched on-chip weight capacity, same technology (SG13G2) and same clock.\nEngine = weight SRAM (2048x64 single-port macros, 1 x 64-b read/cycle each, sized for the capacity at the format's stored bits/weight)\n       + P lanes (synthesized dot16: 16 MAC/cycle + 32-b accumulator, registered inputs)  + decoders (packed ternary only, synthesized tdec5)\n       + activation buffer (2 x 512x64 macros, identical for all) + requant/control (ASSUMED constant 30,000 um2, identical for all).\nThroughput (MAC/cycle) = min(16 P, r * weights_per_cycle_from_SRAM), r = weight reuse (1 = batch-1 GEMV; r = batch size or conv reuse).\nEngines: D0 INT8 Booth (8 b), D1 INT4 (4 b), D2 ternary 2-b code, D3 ternary packed 1.6 b (5 trits/byte + tdec5), D4 {0,+-1,+-2,+-4} (3 b),\nD5 binary (1 b), D6 {-2..2} (3 b), D7 INT2 (2 b). For each engine, regime and capacity, P in 1..128 is swept and the best MAC/cycle/mm2 kept.\nReal model: Fashion-MNIST MLP 784-256-256-10 (268,800 weights) at batch 1 (r = 1) and batch 16 (r = 16); plus 1 Mi weights.\nusage: b2_engine.py   (runs the tdec5 synthesis first if missing)",
+ "assumptions": {
+  "A_RQ_um2": 30000.0,
+  "weight_macro": "2048x64",
+  "A_W_um2": 491633.616,
+  "A_ACT_um2": 300204.8064,
+  "tdec5": {
+   "top": "tdec5",
+   "params": "",
+   "area_um2": 2788.39,
+   "cells": 207,
+   "flops": 18,
+   "crit_ns_slow": 2.476,
+   "crit_ns_typ": 1.713,
+   "fmax_slow_MHz": 403.9,
+   "fmax_typ_MHz": 583.8,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "clock": "same clock for every engine; slow-corner lane fmax reported (min 67.8 MHz INT8), throughput in MAC/cycle"
+ },
+ "lanes": {
+  "D0_int8": {
+   "top": "dot16",
+   "params": "-set MODE 0",
+   "area_um2": 75973.09,
+   "cells": 5717,
+   "flops": 290,
+   "crit_ns_slow": 14.756,
+   "crit_ns_typ": 10.39,
+   "fmax_slow_MHz": 67.8,
+   "fmax_typ_MHz": 96.2,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D1_int4": {
+   "top": "dot16",
+   "params": "-set MODE 1",
+   "area_um2": 52244.59,
+   "cells": 3945,
+   "flops": 226,
+   "crit_ns_slow": 13.67,
+   "crit_ns_typ": 9.607,
+   "fmax_slow_MHz": 73.2,
+   "fmax_typ_MHz": 104.1,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D2_tern2b": {
+   "top": "dot16",
+   "params": "-set MODE 3",
+   "area_um2": 23736.96,
+   "cells": 1614,
+   "flops": 194,
+   "crit_ns_slow": 11.769,
+   "crit_ns_typ": 8.246,
+   "fmax_slow_MHz": 85.0,
+   "fmax_typ_MHz": 121.3,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D3_tern_packed": {
+   "top": "dot16",
+   "params": "-set MODE 3",
+   "area_um2": 23736.96,
+   "cells": 1614,
+   "flops": 194,
+   "crit_ns_slow": 11.769,
+   "crit_ns_typ": 8.246,
+   "fmax_slow_MHz": 85.0,
+   "fmax_typ_MHz": 121.3,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D4_pow2": {
+   "top": "dot16",
+   "params": "-set MODE 6",
+   "area_um2": 30978.23,
+   "cells": 2073,
+   "flops": 210,
+   "crit_ns_slow": 13.186,
+   "crit_ns_typ": 9.254,
+   "fmax_slow_MHz": 75.8,
+   "fmax_typ_MHz": 108.1,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D5_binary": {
+   "top": "dot16",
+   "params": "-set MODE 4",
+   "area_um2": 22431.96,
+   "cells": 1475,
+   "flops": 178,
+   "crit_ns_slow": 11.501,
+   "crit_ns_typ": 8.068,
+   "fmax_slow_MHz": 86.9,
+   "fmax_typ_MHz": 123.9,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D6_set5": {
+   "top": "dot16",
+   "params": "-set MODE 5",
+   "area_um2": 27229.38,
+   "cells": 1829,
+   "flops": 210,
+   "crit_ns_slow": 11.96,
+   "crit_ns_typ": 8.441,
+   "fmax_slow_MHz": 83.6,
+   "fmax_typ_MHz": 118.5,
+   "endpoint": "reg",
+   "unresolved": 0
+  },
+  "D7_int2": {
+   "top": "dot16",
+   "params": "-set MODE 2",
+   "area_um2": 29407.04,
+   "cells": 2057,
+   "flops": 194,
+   "crit_ns_slow": 13.659,
+   "crit_ns_typ": 9.615,
+   "fmax_slow_MHz": 73.2,
+   "fmax_typ_MHz": 104.0,
+   "endpoint": "reg",
+   "unresolved": 0
+  }
+ },
+ "regimes": {
+  "fmnist_mlp_b1": {
+   "capacity": 268800,
+   "reuse": 1,
+   "best": {
+    "D0_int8": {
+     "P": 9,
+     "macros": 17,
+     "weights_per_cycle": 136.0,
+     "mac_per_cycle": 136.0,
+     "bound": "memory",
+     "area_mm2": 9.371734088399998,
+     "sram_mm2": 8.357771472,
+     "lanes_mm2": 0.6837578099999999,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 14.51172202680569,
+     "fmax_lane_slow_MHz": 67.8,
+     "ridge_reuse": 1.0588235294117647,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 17,
+      "weights_per_cycle": 136.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 9.295760998399999,
+      "sram_mm2": 8.357771472,
+      "lanes_mm2": 0.60778472,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 13.76971718851545,
+      "fmax_lane_slow_MHz": 67.8,
+      "ridge_reuse": 0.9411764705882353
+     },
+     "sram_pJ_per_MAC": 16.25614861111111,
+     "utilisation": 0.9444444444444444,
+     "latency_us_fmnist_inference_50MHz": 39.529411764705884,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D1_int4": {
+     "P": 9,
+     "macros": 9,
+     "weights_per_cycle": 144.0,
+     "mac_per_cycle": 144,
+     "bound": "balanced",
+     "area_mm2": 5.225108660399999,
+     "sram_mm2": 4.424702544,
+     "lanes_mm2": 0.47020130999999993,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 27.559235483722233,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 9,
+      "weights_per_cycle": 144.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 5.172864070399999,
+      "sram_mm2": 4.424702544,
+      "lanes_mm2": 0.41795671999999995,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 24.74451256750348,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.8888888888888888
+     },
+     "sram_pJ_per_MAC": 8.606523611111111,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 37.333333333333336,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D2_tern2b": {
+     "P": 10,
+     "macros": 5,
+     "weights_per_cycle": 160.0,
+     "mac_per_cycle": 160,
+     "bound": "balanced",
+     "area_mm2": 3.0257424864000004,
+     "sram_mm2": 2.45816808,
+     "lanes_mm2": 0.2373696,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 52.879582687278344,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 5,
+      "weights_per_cycle": 160.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 2.9782685664,
+      "sram_mm2": 2.45816808,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 42.977991120095915,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 4.6860212500000005,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 33.599999999999994,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D3_tern_packed": {
+     "P": 10,
+     "macros": 4,
+     "weights_per_cycle": 160,
+     "mac_per_cycle": 160,
+     "bound": "balanced",
+     "area_mm2": 2.6233373504,
+     "sram_mm2": 1.966534464,
+     "lanes_mm2": 0.2373696,
+     "dec_mm2": 0.08922848,
+     "mac_per_cycle_per_mm2": 60.991012069264976,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 4,
+      "weights_per_cycle": 160,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 2.5591330904,
+      "sram_mm2": 1.966534464,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.07249814,
+      "mac_per_cycle_per_mm2": 50.01693756380338,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 3.92105875,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 33.599999999999994,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D4_pow2": {
+     "P": 10,
+     "macros": 7,
+     "weights_per_cycle": 149.33333333333331,
+     "mac_per_cycle": 149.33333333333331,
+     "bound": "memory",
+     "area_mm2": 4.0814224184,
+     "sram_mm2": 3.441435312,
+     "lanes_mm2": 0.3097823,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 36.58855125117753,
+     "fmax_lane_slow_MHz": 75.8,
+     "ridge_reuse": 1.0714285714285716,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 7,
+      "weights_per_cycle": 149.33333333333331,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 4.0194659584,
+      "sram_mm2": 3.441435312,
+      "lanes_mm2": 0.24782584,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 31.845026509678927,
+      "fmax_lane_slow_MHz": 75.8,
+      "ridge_reuse": 0.8571428571428572
+     },
+     "sram_pJ_per_MAC": 6.598427500000001,
+     "utilisation": 0.9333333333333332,
+     "latency_us_fmnist_inference_50MHz": 36.00000000000001,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D5_binary": {
+     "P": 12,
+     "macros": 3,
+     "weights_per_cycle": 192.0,
+     "mac_per_cycle": 192,
+     "bound": "balanced",
+     "area_mm2": 2.0742891744,
+     "sram_mm2": 1.474900848,
+     "lanes_mm2": 0.26918352,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 92.5618290687638,
+     "fmax_lane_slow_MHz": 86.9,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 3,
+      "weights_per_cycle": 192.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 1.9845613344000002,
+      "sram_mm2": 1.474900848,
+      "lanes_mm2": 0.17945568,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 64.49788060528687,
+      "fmax_lane_slow_MHz": 86.9,
+      "ridge_reuse": 0.6666666666666666
+     },
+     "sram_pJ_per_MAC": 2.6300802083333332,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 28.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D6_set5": {
+     "P": 10,
+     "macros": 7,
+     "weights_per_cycle": 149.33333333333331,
+     "mac_per_cycle": 149.33333333333331,
+     "bound": "memory",
+     "area_mm2": 4.0439339184,
+     "sram_mm2": 3.441435312,
+     "lanes_mm2": 0.2722938,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 36.92773827333403,
+     "fmax_lane_slow_MHz": 83.6,
+     "ridge_reuse": 1.0714285714285716,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 7,
+      "weights_per_cycle": 149.33333333333331,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 3.9894751584,
+      "sram_mm2": 3.441435312,
+      "lanes_mm2": 0.21783504,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 32.08442086184968,
+      "fmax_lane_slow_MHz": 83.6,
+      "ridge_reuse": 0.8571428571428572
+     },
+     "sram_pJ_per_MAC": 6.598427500000001,
+     "utilisation": 0.9333333333333332,
+     "latency_us_fmnist_inference_50MHz": 36.00000000000001,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D7_int2": {
+     "P": 10,
+     "macros": 5,
+     "weights_per_cycle": 160.0,
+     "mac_per_cycle": 160,
+     "bound": "balanced",
+     "area_mm2": 3.0824432864,
+     "sram_mm2": 2.45816808,
+     "lanes_mm2": 0.2940704,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 51.906875531476445,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 5,
+      "weights_per_cycle": 160.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 3.0236292064,
+      "sram_mm2": 2.45816808,
+      "lanes_mm2": 0.23525632000000002,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 42.33323309917344,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 4.6860212500000005,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 33.599999999999994,
+     "external_bandwidth_GBps": 0.0
+    }
+   },
+   "tern2b_vs_int8": 3.643921968020094,
+   "tern_packed_vs_int8": 4.202879021290781,
+   "int4_vs_tern_best": 0.45185732370573467,
+   "lane_only_ratio_tern_vs_int8": 3.2006242585402678
+  },
+  "fmnist_mlp_b16": {
+   "capacity": 268800,
+   "reuse": 16,
+   "best": {
+    "D0_int8": {
+     "P": 128,
+     "macros": 17,
+     "weights_per_cycle": 136.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 18.4125317984,
+     "sram_mm2": 8.357771472,
+     "lanes_mm2": 9.72455552,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 111.22859270108448,
+     "fmax_lane_slow_MHz": 67.8,
+     "ridge_reuse": 15.058823529411764,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 17,
+      "weights_per_cycle": 136.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 9.295760998399999,
+      "sram_mm2": 8.357771472,
+      "lanes_mm2": 0.60778472,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 13.76971718851545,
+      "fmax_lane_slow_MHz": 67.8,
+      "ridge_reuse": 0.9411764705882353
+     },
+     "sram_pJ_per_MAC": 1.02348505859375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D1_int4": {
+     "P": 128,
+     "macros": 9,
+     "weights_per_cycle": 144.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 11.442214870399999,
+     "sram_mm2": 4.424702544,
+     "lanes_mm2": 6.687307519999999,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 178.98632591649675,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 14.222222222222221,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 9,
+      "weights_per_cycle": 144.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 5.172864070399999,
+      "sram_mm2": 4.424702544,
+      "lanes_mm2": 0.41795671999999995,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 24.74451256750348,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.8888888888888888
+     },
+     "sram_pJ_per_MAC": 0.54538349609375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D2_tern2b": {
+     "P": 128,
+     "macros": 5,
+     "weights_per_cycle": 160.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 5.8267037664,
+     "sram_mm2": 2.45816808,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 351.4851762002905,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 12.8,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 5,
+      "weights_per_cycle": 160.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 2.9782685664,
+      "sram_mm2": 2.45816808,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 42.977991120095915,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 0.30633271484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D3_tern_packed": {
+     "P": 128,
+     "macros": 4,
+     "weights_per_cycle": 160,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 6.478310050399999,
+     "sram_mm2": 1.966534464,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 1.1432399,
+     "mac_per_cycle_per_mm2": 316.1318282186181,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 12.8,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 4,
+      "weights_per_cycle": 160,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 2.5591330904,
+      "sram_mm2": 1.966534464,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.07249814,
+      "mac_per_cycle_per_mm2": 50.01693756380338,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 0.25852255859375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D4_pow2": {
+     "P": 128,
+     "macros": 7,
+     "weights_per_cycle": 149.33333333333331,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 7.736853558400001,
+     "sram_mm2": 3.441435312,
+     "lanes_mm2": 3.96521344,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 264.7070911373862,
+     "fmax_lane_slow_MHz": 75.8,
+     "ridge_reuse": 13.714285714285715,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 7,
+      "weights_per_cycle": 149.33333333333331,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 4.0194659584,
+      "sram_mm2": 3.441435312,
+      "lanes_mm2": 0.24782584,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 31.845026509678927,
+      "fmax_lane_slow_MHz": 75.8,
+      "ridge_reuse": 0.8571428571428572
+     },
+     "sram_pJ_per_MAC": 0.42585810546875,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D5_binary": {
+     "P": 128,
+     "macros": 3,
+     "weights_per_cycle": 192.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 4.6763965344,
+     "sram_mm2": 1.474900848,
+     "lanes_mm2": 2.87129088,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 437.9440419422786,
+     "fmax_lane_slow_MHz": 86.9,
+     "ridge_reuse": 10.666666666666666,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 3,
+      "weights_per_cycle": 192.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 1.9845613344000002,
+      "sram_mm2": 1.474900848,
+      "lanes_mm2": 0.17945568,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 64.49788060528687,
+      "fmax_lane_slow_MHz": 86.9,
+      "ridge_reuse": 0.6666666666666666
+     },
+     "sram_pJ_per_MAC": 0.18680732421875001,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D6_set5": {
+     "P": 128,
+     "macros": 7,
+     "weights_per_cycle": 149.33333333333331,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 7.257000758399999,
+     "sram_mm2": 3.441435312,
+     "lanes_mm2": 3.48536064,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 282.2102502372532,
+     "fmax_lane_slow_MHz": 83.6,
+     "ridge_reuse": 13.714285714285715,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 7,
+      "weights_per_cycle": 149.33333333333331,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 3.9894751584,
+      "sram_mm2": 3.441435312,
+      "lanes_mm2": 0.21783504,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 32.08442086184968,
+      "fmax_lane_slow_MHz": 83.6,
+      "ridge_reuse": 0.8571428571428572
+     },
+     "sram_pJ_per_MAC": 0.42585810546875,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D7_int2": {
+     "P": 128,
+     "macros": 5,
+     "weights_per_cycle": 160.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 6.552474006400001,
+     "sram_mm2": 2.45816808,
+     "lanes_mm2": 3.7641011200000003,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 312.55370078533025,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 12.8,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 5,
+      "weights_per_cycle": 160.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 3.0236292064,
+      "sram_mm2": 2.45816808,
+      "lanes_mm2": 0.23525632000000002,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 42.33323309917344,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.8
+     },
+     "sram_pJ_per_MAC": 0.30633271484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    }
+   },
+   "tern2b_vs_int8": 3.160025382545935,
+   "tern_packed_vs_int8": 2.8421813181453284,
+   "int4_vs_tern_best": 0.5092286617928464,
+   "lane_only_ratio_tern_vs_int8": 3.2006242585402678
+  },
+  "cap1M_b1": {
+   "capacity": 1048576,
+   "reuse": 1,
+   "best": {
+    "D0_int8": {
+     "P": 32,
+     "macros": 64,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 34.225895110399996,
+     "sram_mm2": 31.464551424,
+     "lanes_mm2": 2.43113888,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 14.959433445012282,
+     "fmax_lane_slow_MHz": 67.8,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 64,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 32.402540950399995,
+      "sram_mm2": 31.464551424,
+      "lanes_mm2": 0.60778472,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 3.9503074834759184,
+      "fmax_lane_slow_MHz": 67.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 15.568377734375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D1_int4": {
+     "P": 32,
+     "macros": 32,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 17.734307398400002,
+     "sram_mm2": 15.732275712,
+     "lanes_mm2": 1.6718268799999998,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 28.870594633213187,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 32,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 16.4804372384,
+      "sram_mm2": 15.732275712,
+      "lanes_mm2": 0.41795671999999995,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 7.766784227165738,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 7.918752734375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D2_tern2b": {
+     "P": 32,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 8.955925382399998,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 0.7595827199999999,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 57.168855047203934,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.386238342399999,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.263100662527625,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 4.093940234375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D3_tern_packed": {
+     "P": 33,
+     "macros": 13,
+     "weights_per_cycle": 520,
+     "mac_per_cycle": 520,
+     "bound": "memory",
+     "area_mm2": 7.8003308343999995,
+     "sram_mm2": 6.391237007999999,
+     "lanes_mm2": 0.78331968,
+     "dec_mm2": 0.29556933999999996,
+     "mac_per_cycle_per_mm2": 66.66383914215074,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 1.0153846153846153,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 13,
+      "weights_per_cycle": 520,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 6.983835634399999,
+      "sram_mm2": 6.391237007999999,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.07249814,
+      "mac_per_cycle_per_mm2": 18.328037299376795,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.24615384615384617
+     },
+     "sram_pJ_per_MAC": 3.3208223484848483,
+     "utilisation": 0.9848484848484849,
+     "latency_us_fmnist_inference_50MHz": 10.338461538461537,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D4_pow2": {
+     "P": 32,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 13.120714950399998,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 0.99130336,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 39.022263797019015,
+     "fmax_lane_slow_MHz": 75.8,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.3772374304,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.24782584,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.341564563156593,
+      "fmax_lane_slow_MHz": 75.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 6.006346484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D5_binary": {
+     "P": 32,
+     "macros": 8,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 4.9810964544,
+     "sram_mm2": 3.933068928,
+     "lanes_mm2": 0.71782272,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 102.78861384981414,
+     "fmax_lane_slow_MHz": 86.9,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 8,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 4.4427294144000005,
+      "sram_mm2": 3.933068928,
+      "lanes_mm2": 0.17945568,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 28.811117684799775,
+      "fmax_lane_slow_MHz": 86.9,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 2.181533984375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D6_set5": {
+     "P": 32,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 13.0007517504,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 0.87134016,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 39.382338023972125,
+     "fmax_lane_slow_MHz": 83.6,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.347246630399999,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.21783504,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.366683668960887,
+      "fmax_lane_slow_MHz": 83.6,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 6.006346484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D7_int2": {
+     "P": 32,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 512,
+     "bound": "balanced",
+     "area_mm2": 9.1373679424,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 0.9410252800000001,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 56.03364155055786,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 1.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.4315989824,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.23525632000000002,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.180987647442125,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 4.093940234375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 10.5,
+     "external_bandwidth_GBps": 0.0
+    }
+   },
+   "tern2b_vs_int8": 3.8215922586469984,
+   "tern_packed_vs_int8": 4.45630774635904,
+   "int4_vs_tern_best": 0.43307728754791536,
+   "lane_only_ratio_tern_vs_int8": 3.2006242585402678
+  },
+  "cap1M_b16": {
+   "capacity": 1048576,
+   "reuse": 16,
+   "best": {
+    "D0_int8": {
+     "P": 128,
+     "macros": 64,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 41.5193117504,
+     "sram_mm2": 31.464551424,
+     "lanes_mm2": 9.72455552,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 49.32644385609955,
+     "fmax_lane_slow_MHz": 67.8,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 64,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 32.402540950399995,
+      "sram_mm2": 31.464551424,
+      "lanes_mm2": 0.60778472,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 3.9503074834759184,
+      "fmax_lane_slow_MHz": 67.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 1.02348505859375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D1_int4": {
+     "P": 128,
+     "macros": 32,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 22.749788038400002,
+     "sram_mm2": 15.732275712,
+     "lanes_mm2": 6.687307519999999,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 90.02281676396825,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 32,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 16.4804372384,
+      "sram_mm2": 15.732275712,
+      "lanes_mm2": 0.41795671999999995,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 7.766784227165738,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.54538349609375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D2_tern2b": {
+     "P": 128,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 11.2346735424,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 182.29279135444264,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.386238342399999,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.263100662527625,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.30633271484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D3_tern_packed": {
+     "P": 128,
+     "macros": 13,
+     "weights_per_cycle": 520,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 10.9030125944,
+     "sram_mm2": 6.391237007999999,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 1.1432399,
+     "mac_per_cycle_per_mm2": 187.83799268946024,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 3.9384615384615387,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 13,
+      "weights_per_cycle": 520,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 6.983835634399999,
+      "sram_mm2": 6.391237007999999,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.07249814,
+      "mac_per_cycle_per_mm2": 18.328037299376795,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.24615384615384617
+     },
+     "sram_pJ_per_MAC": 0.25852255859375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D4_pow2": {
+     "P": 128,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 16.0946250304,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 3.96521344,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 127.24745038369502,
+     "fmax_lane_slow_MHz": 75.8,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.3772374304,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.24782584,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.341564563156593,
+      "fmax_lane_slow_MHz": 75.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.42585810546875,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D5_binary": {
+     "P": 128,
+     "macros": 8,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 7.1345646144,
+     "sram_mm2": 3.933068928,
+     "lanes_mm2": 2.87129088,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 287.05325562073307,
+     "fmax_lane_slow_MHz": 86.9,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 8,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 4.4427294144000005,
+      "sram_mm2": 3.933068928,
+      "lanes_mm2": 0.17945568,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 28.811117684799775,
+      "fmax_lane_slow_MHz": 86.9,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.18680732421875001,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D6_set5": {
+     "P": 128,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 15.6147722304,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 3.48536064,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 131.15785294727522,
+     "fmax_lane_slow_MHz": 83.6,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.347246630399999,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.21783504,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.366683668960887,
+      "fmax_lane_slow_MHz": 83.6,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.42585810546875,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D7_int2": {
+     "P": 128,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 11.960443782399999,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 3.7641011200000003,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 171.23110456935282,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.4315989824,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.23525632000000002,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.180987647442125,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.30633271484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 42.0,
+     "external_bandwidth_GBps": 0.0
+    }
+   },
+   "tern2b_vs_int8": 3.6956402510233035,
+   "tern_packed_vs_int8": 3.8080586801968046,
+   "int4_vs_tern_best": 0.47925776609419396,
+   "lane_only_ratio_tern_vs_int8": 3.2006242585402678
+  },
+  "cap1M_b64": {
+   "capacity": 1048576,
+   "reuse": 64,
+   "best": {
+    "D0_int8": {
+     "P": 128,
+     "macros": 64,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 41.5193117504,
+     "sram_mm2": 31.464551424,
+     "lanes_mm2": 9.72455552,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 49.32644385609955,
+     "fmax_lane_slow_MHz": 67.8,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 64,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 32.402540950399995,
+      "sram_mm2": 31.464551424,
+      "lanes_mm2": 0.60778472,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 3.9503074834759184,
+      "fmax_lane_slow_MHz": 67.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.30633271484375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D1_int4": {
+     "P": 128,
+     "macros": 32,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 22.749788038400002,
+     "sram_mm2": 15.732275712,
+     "lanes_mm2": 6.687307519999999,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 90.02281676396825,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 32,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 16.4804372384,
+      "sram_mm2": 15.732275712,
+      "lanes_mm2": 0.41795671999999995,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 7.766784227165738,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.18680732421875001,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D2_tern2b": {
+     "P": 128,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 11.2346735424,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 182.29279135444264,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.386238342399999,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.263100662527625,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.12704462890625,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D3_tern_packed": {
+     "P": 128,
+     "macros": 13,
+     "weights_per_cycle": 520,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 10.9030125944,
+     "sram_mm2": 6.391237007999999,
+     "lanes_mm2": 3.0383308799999997,
+     "dec_mm2": 1.1432399,
+     "mac_per_cycle_per_mm2": 187.83799268946024,
+     "fmax_lane_slow_MHz": 85.0,
+     "ridge_reuse": 3.9384615384615387,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 13,
+      "weights_per_cycle": 520,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 6.983835634399999,
+      "sram_mm2": 6.391237007999999,
+      "lanes_mm2": 0.18989567999999998,
+      "dec_mm2": 0.07249814,
+      "mac_per_cycle_per_mm2": 18.328037299376795,
+      "fmax_lane_slow_MHz": 85.0,
+      "ridge_reuse": 0.24615384615384617
+     },
+     "sram_pJ_per_MAC": 0.11509208984375,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D4_pow2": {
+     "P": 128,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 16.0946250304,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 3.96521344,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 127.24745038369502,
+     "fmax_lane_slow_MHz": 75.8,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.3772374304,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.24782584,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.341564563156593,
+      "fmax_lane_slow_MHz": 75.8,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.1569259765625,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D5_binary": {
+     "P": 128,
+     "macros": 8,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 7.1345646144,
+     "sram_mm2": 3.933068928,
+     "lanes_mm2": 2.87129088,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 287.05325562073307,
+     "fmax_lane_slow_MHz": 86.9,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 8,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 4.4427294144000005,
+      "sram_mm2": 3.933068928,
+      "lanes_mm2": 0.17945568,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 28.811117684799775,
+      "fmax_lane_slow_MHz": 86.9,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.09716328125,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D6_set5": {
+     "P": 128,
+     "macros": 24,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 15.6147722304,
+     "sram_mm2": 11.799206784,
+     "lanes_mm2": 3.48536064,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 131.15785294727522,
+     "fmax_lane_slow_MHz": 83.6,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 24,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 12.347246630399999,
+      "sram_mm2": 11.799206784,
+      "lanes_mm2": 0.21783504,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 10.366683668960887,
+      "fmax_lane_slow_MHz": 83.6,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.1569259765625,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    },
+    "D7_int2": {
+     "P": 128,
+     "macros": 16,
+     "weights_per_cycle": 512.0,
+     "mac_per_cycle": 2048,
+     "bound": "compute",
+     "area_mm2": 11.960443782399999,
+     "sram_mm2": 7.866137856,
+     "lanes_mm2": 3.7641011200000003,
+     "dec_mm2": 0.0,
+     "mac_per_cycle_per_mm2": 171.23110456935282,
+     "fmax_lane_slow_MHz": 73.2,
+     "ridge_reuse": 4.0,
+     "fixed_P8": {
+      "P": 8,
+      "macros": 16,
+      "weights_per_cycle": 512.0,
+      "mac_per_cycle": 128,
+      "bound": "compute",
+      "area_mm2": 8.4315989824,
+      "sram_mm2": 7.866137856,
+      "lanes_mm2": 0.23525632000000002,
+      "dec_mm2": 0.0,
+      "mac_per_cycle_per_mm2": 15.180987647442125,
+      "fmax_lane_slow_MHz": 73.2,
+      "ridge_reuse": 0.25
+     },
+     "sram_pJ_per_MAC": 0.12704462890625,
+     "utilisation": 1.0,
+     "latency_us_fmnist_inference_50MHz": 168.0,
+     "external_bandwidth_GBps": 0.0
+    }
+   },
+   "tern2b_vs_int8": 3.6956402510233035,
+   "tern_packed_vs_int8": 3.8080586801968046,
+   "int4_vs_tern_best": 0.47925776609419396,
+   "lane_only_ratio_tern_vs_int8": 3.2006242585402678
+  }
+ },
+ "roofline_P8_fmnist": {
+  "D0_int8": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D1_int4": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D2_tern2b": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D3_tern_packed": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D4_pow2": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D5_binary": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D6_set5": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ],
+  "D7_int2": [
+   [
+    1,
+    128
+   ],
+   [
+    2,
+    128
+   ],
+   [
+    4,
+    128
+   ],
+   [
+    8,
+    128
+   ],
+   [
+    16,
+    128
+   ],
+   [
+    32,
+    128
+   ],
+   [
+    64,
+    128
+   ]
+  ]
+ },
+ "HB2": {
+  "regimes_ge_20pct": [
+   "fmnist_mlp_b1",
+   "fmnist_mlp_b16",
+   "cap1M_b1",
+   "cap1M_b16",
+   "cap1M_b64"
+  ],
+  "real_model_compute_bound_regimes": [
+   "fmnist_mlp_b16"
+  ],
+  "verdict": "PASS"
+ },
+ "b5_note": "sram_pJ_per_MAC uses SG13G2 macro read energy (typ) only; lane, accumulator, requant and interconnect energy are not modelled; latency for batch r is for the whole batch",
+ "valid": true
+}

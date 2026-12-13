@@ -1,0 +1,20 @@
+id,representation,bits,where,exact_reference,verified,result
+S0,SSM int_conservative (ws24 wb16 nearest),24-b state,A1,run_int,0 mismatches,80.45% (cited)
+S1,SSM int_reduced_S20_B9row,20-b state,A1,run_int,0 mismatches,80.80% (cited)
+S2,SSM int_hwcost_S16EF8_B8row (EF unbounded),16-b state + EF,A1,run_int,0 mismatches,80.10% (cited); residual unbounded under saturation
+S2p,S2 with residual clamp +-2^14 (9-b code),16+16+9+9 = 50 b per complex state,A1 A3 A4 A5,stream_ref (= S2 on real data),RTL 71994114 values 0 mismatches; formal stage proofs,implemented in RTL
+N4,INT8 weights x int8 activations (Booth),8,B1 B5 B7,integer table,0/1154784,QAT 86.65%
+N3,INT4,4,B1 B5 B7,integer table,0/156384,QAT 86.61%
+N2,INT2 {-2..1},2,B1 B5 B7,integer table,0/106464,QAT 84.84%
+N1,Ternary {-1 0 1} (2-b code),2,B1 B5 B7,integer table,0/106464,QAT 85.16%
+N1p,Ternary packed 5 trits/byte (tdec5),1.6,B5,base-3 table,0/256,engine model only
+N0,Binary {-1 +1},1,B1 B5 B7,integer table,0/98144,QAT 86.05%
+N7a,{-2..2} shift-select,3,B1 B5 B7,integer table,0/123104,QAT 85.93%
+N7b,{0 +-1 +-2 +-4} shift-select,3,B1 B5 B7,integer table,0/123104,QAT 86.29%
+N5,Mixed precision,-,not built,-,-,bounded by sum of single-format lanes (argued)
+N6,Block-scaled,-,not built,-,-,scale in shared requant (argued; untested)
+R0,Iterative state plain fixed point,B,C2,float model,-,min 6-7 b at float-0.2pp
+R1,Fixed point + EF residual,B+E,C2,float model,-,min 5 b (3+2)
+R2,Block floating point (4-b exp / 16),B+0.25,C2,float model,-,no saving
+R3,Fixed point + 1-bit residual sign,B+1,C2,float model,-,min 4-5 b (saves 2 b)
+ST1,Low-rank + block-diagonal (from init),params matched,C4,-,-,-0.23 / -1.03 pp vs SVD+refit

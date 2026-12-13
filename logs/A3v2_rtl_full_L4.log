@@ -1,0 +1,7 @@
+real4_reset_between {'name': 'real4_reset_between', 'rc': 0, 'samples': 64000, 'busy_cycles': 68355492, 'handshakes': 140, 'win': 16000, 'bp': 0, 'windows': 4, 'total_checked': 28979736, 'total_mism': 0, 'cycles_per_sample': 1068.0545625}
+extremes_flush {'name': 'extremes_flush', 'rc': 0, 'samples': 20000, 'busy_cycles': 21364351, 'handshakes': 175, 'win': 16000, 'bp': 0, 'windows': 5, 'total_checked': 9056670, 'total_mism': 0, 'cycles_per_sample': 1068.21755}
+backpressure {'name': 'backpressure', 'rc': 0, 'samples': 11000, 'busy_cycles': 11749855, 'handshakes': 70, 'win': 16000, 'bp': 1, 'windows': 2, 'total_checked': 4981068, 'total_mism': 0, 'cycles_per_sample': 1068.1686363636363}
+partial_final_block {'name': 'partial_final_block', 'rc': 0, 'samples': 15993, 'busy_cycles': 17081863, 'handshakes': 35, 'win': 16000, 'bp': 0, 'windows': 1, 'total_checked': 7241838, 'total_mism': 0, 'cycles_per_sample': 1068.0837241293066}
+long_stream_3s_no_reset {'name': 'long_stream_3s_no_reset', 'rc': 0, 'samples': 48000, 'busy_cycles': 51266521, 'handshakes': 105, 'win': 16000, 'bp': 0, 'windows': 3, 'total_checked': 21734802, 'total_mism': 0, 'cycles_per_sample': 1068.0525208333333}
+TOTAL 71994114 mism 0 157.0
+GUARD A3v2_rtl_full_L4: cpu 159.27s wall 157.37s rc 0 ok cumulative 1809.50s (limit 600)

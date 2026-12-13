@@ -1,0 +1,84 @@
+{
+ "doc": "R25 workstream C (HC2, HC3) on Fashion-MNIST (local copy). usage: c_research.py deq|struct [pilot]\ndeq   : a SMALL LEARNED ITERATIVE MODEL (DEQ-style fixed point z = tanh(W z + U x + b), 128 states, 24 damped iterations, trained by\n        backprop through the last 6 iterations; NOT an EBM/EBT). Inference-time state representations with ALL stored state bits counted:\n        R0 plain fixed point (B bits/element, z in [-1,1], quantized after every iteration),\n        R1 fixed point + error-feedback residual (B state bits + E residual bits: the quantization error of each iteration is stored with E bits\n           and added before the next quantization; stored = B + E),\n        R2 block floating point (B-bit mantissa + one shared 4-bit exponent per 16 elements: stored = B + 0.25),\n        R3 fixed point with residual stored only as sign (E = 1).\n        HC2: a representation qualifies if it reaches float accuracy within 0.2 pp with >= 4 fewer total stored bits/element than R0 at equal accuracy.\nstruct: HC3. Hidden layers of MLP 784-256-256-10 replaced by (a) low-rank + block-diagonal (LR r + 16 diagonal blocks) trained from init, vs\n        (b) dense trained 2 epochs -> truncated SVD at the SAME parameter count -> refit (fine-tune factors) 1 epoch; (a) gets 3 epochs.\n        Same optimizer/recipe, 2 seeds.",
+ "budgets": [
+  {
+   "cfg": {
+    "r1": 16,
+    "r2": 8,
+    "nb": 16
+   },
+   "lrbd": [
+    86.03000044822693,
+    85.68000197410583
+   ],
+   "svd_refit": [
+    86.18000149726868,
+    85.98999977111816
+   ],
+   "dense": [
+    85.7200026512146,
+    85.5400025844574
+   ],
+   "svd_before_refit": [
+    85.43999791145325,
+    85.22999882698059
+   ],
+   "params": {
+    "lrbd": [
+     29184,
+     8192
+    ],
+    "svd": [
+     29120,
+     8192
+    ],
+    "ranks": [
+     28,
+     16
+    ]
+   },
+   "delta_pp": -0.22999942302703857
+  },
+  {
+   "cfg": {
+    "r1": 8,
+    "r2": 4,
+    "nb": 16
+   },
+   "lrbd": [
+    84.9399983882904,
+    84.71999764442444
+   ],
+   "svd_refit": [
+    85.92000007629395,
+    85.79999804496765
+   ],
+   "dense": [
+    85.7200026512146,
+    85.5400025844574
+   ],
+   "svd_before_refit": [
+    85.33999919891357,
+    84.86999869346619
+   ],
+   "params": {
+    "lrbd": [
+     20864,
+     6144
+    ],
+    "svd": [
+     20800,
+     6144
+    ],
+    "ranks": [
+     20,
+     12
+    ]
+   },
+   "delta_pp": -1.0300010442733765
+  }
+ ],
+ "HC3": "FAIL",
+ "sec": 20.238903999328613,
+ "valid": true
+}

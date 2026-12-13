@@ -1,0 +1,7 @@
+job_id,cpu_s,wall_s,rc,status,cumulative_cpu_s
+T1_busy2,2.02,2.08,0,ok,2.02
+T2_setsid_escape,3.12,5.33,0,cpu_limit,5.14
+T3_wall,0.01,4.29,-15,wall_limit,5.15
+T4_pgroup_kill,4.37,3.68,-15,cpu_limit,9.52
+T5_rc_fail,0.01,0.21,3,fail,9.53
+T6_ckpt_a,0.03,0.21,0,ok,9.56

@@ -1,0 +1,15 @@
+{
+ "rows": [
+  {
+   "test": "real4_reset_between",
+   "predicted": 149567968.0,
+   "measured": 149568024,
+   "rel_err": -3.744115787743509e-07,
+   "nneg": 1623364,
+   "model_per_sample": 2286.2,
+   "head": 1054
+  }
+ ],
+ "HM4_pass": true,
+ "valid": true
+}

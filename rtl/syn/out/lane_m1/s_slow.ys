@@ -1,0 +1,13 @@
+read_verilog -sv dot16.v 
+chparam -set MODE 1 dot16
+synth -top dot16 -flatten -noabc -booth
+dfflibmap -liberty /home/harshan/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX,AOI3,OAI3,AOI4 -D 5000
+opt_clean
+techmap -map /home/harshan/research/r25_native_numerical_hardware_qualification/rtl/syn/techmap_sg13g2.v
+delete t:$scopeinfo
+opt_clean
+read_liberty -lib /home/harshan/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+stat -liberty /home/harshan/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+tee -q -o stat_slow.txt stat -liberty /home/harshan/eda/sg13g2_stdcell_e73adb4/lib/sg13g2_stdcell_slow_1p08V_125C.lib
+write_json net_slow.json

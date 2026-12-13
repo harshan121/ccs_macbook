@@ -1,0 +1,27 @@
+{
+ "recipe": "R25 B7/HB3/HB4: bounded QAT on Fashion-MNIST (local copy ~/hdc-r4a/data/raw/fmnist), MLP 784-256-256-10, identical recipe for every\nweight format; 2 seeds. All three layers use the same weight format (no high-precision first/last layer); activations int8 fake-quant\n(LSQ scale, unsigned 0..127 after ReLU; input pixels 0..127 levels) for every quantized variant; FP32 has no quantization.\nWeight quantizer: per-output-channel learnable scale (LSQ, init 2*mean|w|/sqrt(qmax)), projection to the format's level set, STE.\nRecipe: Adam 1e-3, cosine to 0, 3 epochs (budget), batch 128, torch 1 thread. Train on 55k, select nothing (no early stopping), report test on 10k.\nusage: b3_qat.py [pilot]",
+ "acc": {
+  "ternary_twn": {
+   "seeds": [
+    35.74000000953674,
+    22.179999947547913
+   ],
+   "mean": 28.959999978542328
+  },
+  "pow2_twn": {
+   "seeds": [
+    84.74000096321106,
+    76.78999900817871
+   ],
+   "mean": 80.76499998569489
+  }
+ },
+ "sec_per_run": {
+  "ternary_twn_s0": 15.020146608352661,
+  "ternary_twn_s1": 14.779033899307251,
+  "pow2_twn_s0": 21.701059103012085,
+  "pow2_twn_s1": 21.720215320587158
+ },
+ "sec": 73.66582536697388,
+ "valid": true
+}
